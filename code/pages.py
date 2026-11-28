@@ -771,12 +771,24 @@ def r1(value):
     return None if value is None else round(value, 1)
 
 
+def finite(value):
+    """A number the data file can carry, or None.
+
+    A stray "nan" in the csv parses as a float, and one NaN makes
+    the browser reject the whole file.
+    """
+    return value if value is not None and math.isfinite(value) else None
+
+
 def history_series(rows, records, backtest, tomorrow):
     """Day-by-day columns for the history chart, oldest first.
 
     Observed is everything the station published, thin days
     included but flagged, since a chart with holes where the thin
     days were would look like an outage that never happened.
+
+    Each day's fire count and mean wind ride along for the season
+    replay, which draws them next to NASA's picture of that day.
     """
     measured = {}
     for key, row in rows.items():
@@ -792,12 +804,16 @@ def history_series(rows, records, backtest, tomorrow):
         return None
     day, last = date.fromisoformat(min(known)), tomorrow
     out = {k: [] for k in ("dates", "observed", "thin", "cams", "backtest",
-                           "forecast", "low", "high")}
+                           "forecast", "low", "high", "fires", "wind_dir",
+                           "wind_speed")}
     while day <= last:
         key = day.isoformat()
         value, hours = measured.get(key, (None, None))
         rec = live.get(key) or {}
         low, high = rec.get("interval") or (None, None)
+        row = rows.get(key) or {}
+        fires = finite(features.num(row.get("fire_count")))
+        wind_dir = finite(features.num(row.get("wind_dir_mean")))
         out["dates"].append(key)
         out["observed"].append(r1(value))
         out["thin"].append(hours is not None and hours < config.MIN_OBS_HOURS)
@@ -806,6 +822,10 @@ def history_series(rows, records, backtest, tomorrow):
         out["forecast"].append(r1(rec.get("pm25")))
         out["low"].append(r1(low))
         out["high"].append(r1(high))
+        out["fires"].append(None if fires is None else round(fires))
+        out["wind_dir"].append(None if wind_dir is None else round(wind_dir))
+        out["wind_speed"].append(
+            r1(finite(features.num(row.get("wind_speed_mean")))))
         day += timedelta(days=1)
     return out
 

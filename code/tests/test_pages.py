@@ -294,6 +294,31 @@ def test_history_runs_day_by_day_up_to_tomorrow():
     assert len({len(v) for v in h.values()}) == 1
 
 
+def test_history_carries_each_days_wind_and_fires():
+    """The season replay draws these beside NASA's picture of the day."""
+    h = dashboard_fixture()["history"]
+    i = h["dates"].index("2026-09-10")
+    assert h["fires"][i] == 3
+    assert h["wind_dir"][i] == 310
+    assert h["wind_speed"][i] == 8.0
+
+
+def test_history_leaves_a_blank_or_broken_reading_empty():
+    import json
+
+    rows = synthetic(n=10, start=date(2026, 9, 1))
+    rows["2026-09-05"]["fire_count"] = ""
+    rows["2026-09-05"]["wind_dir_mean"] = "nan"
+    rows["2026-09-06"]["wind_speed_mean"] = "inf"
+    h = pages.history_series(rows, [], None, date(2026, 9, 10))
+    i = h["dates"].index("2026-09-05")
+    assert h["fires"][i] is None
+    assert h["wind_dir"][i] is None
+    assert h["wind_speed"][i + 1] is None
+    # one NaN would make the browser throw the whole file away
+    json.dumps(h, allow_nan=False)
+
+
 def test_no_forecast_is_reported_with_its_reason():
     data = dashboard_fixture(with_record=False)
     assert data["forecast"] is None
