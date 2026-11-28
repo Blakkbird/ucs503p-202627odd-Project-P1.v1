@@ -79,6 +79,34 @@
     </div>
   </section>
 
+  <section class="block wrap" id="replay" aria-labelledby="replay-title" hidden>
+    <h2 id="replay-title">The smoke season, from space</h2>
+    <p class="lede" id="replay-lede"></p>
+    <div class="replay-bar">
+      <div class="segmented" id="replay-seasons" role="group" aria-label="Which days to replay"></div>
+      <div class="replay-buttons">
+        <button type="button" class="replay-step" id="replay-prev" aria-label="Day before">&#8249;</button>
+        <button type="button" class="button replay-play" id="replay-play">Play</button>
+        <button type="button" class="replay-step" id="replay-next" aria-label="Day after">&#8250;</button>
+      </div>
+    </div>
+    <div class="fires-grid">
+      <div class="map-frame replay-frame">
+        <div id="replay-map" class="map" role="img" aria-label="Satellite picture of Punjab and Haryana"></div>
+        <p class="replay-badge" id="replay-badge" aria-hidden="true"></p>
+        <p class="replay-status" id="replay-status" aria-live="polite"></p>
+      </div>
+      <div class="replay-side">
+        <p class="replay-day" id="replay-day"></p>
+        <dl class="replay-read" id="replay-read"></dl>
+        <p class="small" id="replay-season"></p>
+        <p class="small" id="replay-note"></p>
+      </div>
+    </div>
+    <div class="replay-strip" id="replay-strip"></div>
+    <div class="replay-legend" id="replay-legend"></div>
+  </section>
+
   <section class="block wrap" aria-labelledby="why-title">
     <div class="why-head">
       <div>
@@ -159,7 +187,7 @@
 
 <footer class="foot">
   <div class="wrap">
-    <p>Station readings from CPCB through OpenAQ. Forecasts from CAMS and weather from Open-Meteo. Fire detections from NASA FIRMS (VIIRS). Map data from OpenStreetMap contributors, tiles by CARTO.</p>
+    <p>Station readings from CPCB through OpenAQ. Forecasts from CAMS and weather from Open-Meteo. Fire detections from NASA FIRMS (VIIRS). Satellite pictures in the season replay from NASA GIBS (NOAA-20 VIIRS). Map data from OpenStreetMap contributors, tiles by CARTO.</p>
     <p>Built for UCS503P Software Engineering at Thapar Institute. Pawan is a student forecast for one station and is not an official air quality advisory.</p>
     <p id="foot-stamp"></p>
   </div>

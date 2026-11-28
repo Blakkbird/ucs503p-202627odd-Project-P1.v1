@@ -417,6 +417,571 @@
   }
 
   // ---------------------------------------------------------------
+  // the smoke season, from space
+
+  // NASA's picture of each day comes from GIBS as one WMS image cut
+  // to exactly the map's view. Not tiles: GIBS only hands out its
+  // fire layer as a picture through WMS, and one request per day is
+  // what keeps the replay smooth. NOAA-20 rather than Suomi NPP,
+  // which stopped sending new data in November 2026. If a day will
+  // not load, the next option down is tried before giving up on it.
+  const GIBS_WMS = "https://gibs.earthdata.nasa.gov/wms/epsg3857/best/wms.cgi";
+  const SAT_TRIES = [
+    ["VIIRS_NOAA20_CorrectedReflectance_TrueColor", "VIIRS_NOAA20_Thermal_Anomalies_375m_All"],
+    ["VIIRS_NOAA20_CorrectedReflectance_TrueColor"],
+    ["VIIRS_NOAA21_CorrectedReflectance_TrueColor", "VIIRS_NOAA21_Thermal_Anomalies_375m_All"],
+    ["VIIRS_NOAA21_CorrectedReflectance_TrueColor"],
+  ];
+  const REPLAY_STEP_MS = 800;   // least time on each day while playing
+  const REPLAY_WAIT_MS = 6000;  // most time to wait for a slow picture
+  const BLANK = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";
+
+  const RP = {
+    map: null, frames: [], urls: ["", ""], front: 0, token: 0, vectors: null,
+    station: null, labelSide: null, first: 0, fireMisses: 0,
+    windows: [], win: null, i: 0, playing: false, session: 0, timer: null,
+    scrub: null, cursor: null, dragging: false, prefetched: [],
+  };
+
+  // Pawan's number for a day: the forecast it actually issued when
+  // there is one, otherwise the backtest's.
+  function pawanAt(i) {
+    const H = D.history;
+    return H.forecast[i] != null ? H.forecast[i] : H.backtest[i];
+  }
+
+  // Each burning season on record, October and November. The newest
+  // day is yesterday, the latest NASA will have a picture for.
+  function replayWindows() {
+    const H = D.history;
+    const first = H.dates[0], last = addDays(D.today, -1);
+    const out = [];
+    for (let y = Number(first.slice(0, 4)); y <= Number(last.slice(0, 4)); y++) {
+      const from = `${y}-10-01` < first ? first : `${y}-10-01`;
+      const to = `${y}-11-30` > last ? last : `${y}-11-30`;
+      if (from <= to && daysBetween(from, to) >= 13) {
+        out.push({ key: String(y), label: `Burning season ${y}`, from, to });
+      }
+    }
+    for (const w of out) {
+      w.i0 = H.dates.indexOf(w.from);
+      w.i1 = H.dates.indexOf(w.to);
+    }
+    return out.filter((w) => w.i0 >= 0 && w.i1 > w.i0);
+  }
+
+  function renderReplay() {
+    const H = D.history;
+    if (!H || !H.dates || !H.dates.length) return;
+    RP.windows = replayWindows();
+    if (!RP.windows.length) return;
+    $("replay").hidden = false;
+
+    $("replay-lede").textContent =
+      "NASA's satellite picture of each day over Punjab and Haryana, taken by the NOAA-20 satellite in the early afternoon, " +
+      "with the fires it detected drawn on top. Beside it, what the station measured that day and what CAMS and Pawan had " +
+      "forecast for it. Press play to run through the season a day at a time.";
+    $("replay-note").textContent =
+      "Grey-brown haze over the fields is smoke; bright white is cloud or fog. The arrow is that day's average wind, " +
+      "blowing in towards Patiala, and the wedge is where the air was coming from. Pawan reads the fire count, never the pictures.";
+
+    const seg = $("replay-seasons");
+    seg.replaceChildren();
+    for (const w of RP.windows) {
+      const b = el("button", { type: "button", "aria-pressed": "false" }, w.label);
+      b.onclick = () => replayWindow(w);
+      w.button = b;
+      seg.append(b);
+    }
+    $("replay-play").onclick = () => (RP.playing ? replayPause() : replayPlay());
+    $("replay-prev").onclick = () => { replayPause(); replayGo(RP.i - 1); };
+    $("replay-next").onclick = () => { replayPause(); replayGo(RP.i + 1); };
+
+    const legend = $("replay-legend");
+    legend.replaceChildren();
+    for (const [cls, colour, label] of [["swatch", "--observed", "Measured"], ["swatch", "--pawan", "Pawan"],
+                                        ["swatch dashed", "--cams", "CAMS"], ["swatch fire", "", "Fires seen that day"]]) {
+      const item = el("span");
+      item.append(el("span", colour ? { class: cls, style: `color:var(${colour})` } : { class: cls }), label);
+      legend.append(item);
+    }
+
+    replayStripEvents();
+    if (window.L) {
+      replayMap();
+    } else {
+      $("replay-map").replaceWith(el("p", { class: "map-fallback" },
+        "The map library did not load, so NASA's pictures are not shown. The numbers beside it are unaffected."));
+      $("replay-badge").remove();
+    }
+
+    // Open on the newest season, at its last day: for the season
+    // under way that is yesterday. Play then runs it from the start.
+    replayWindow(RP.windows[RP.windows.length - 1]);
+
+    if (window.ResizeObserver) {
+      let last = 0;
+      new ResizeObserver(() => {
+        const w = $("replay-strip").clientWidth;
+        if (Math.abs(w - last) > 4) { last = w; try { replayStrip(); } catch (err) { console.error(err); } }
+      }).observe($("replay-strip"));
+    }
+  }
+
+  function replayMap() {
+    const dark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    const map = L.map("replay-map", { preferCanvas: true, scrollWheelZoom: false, minZoom: 5, maxZoom: 10,
+      zoomSnap: 0.25, zoomControl: false });
+    L.control.zoom({ position: "topright" }).addTo(map);  // the date badge has the top left
+    RP.map = map;
+    L.tileLayer(`https://{s}.basemaps.cartocdn.com/${dark ? "dark_all" : "light_all"}/{z}/{x}/{y}{r}.png`, {
+      subdomains: "abcd",
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
+    }).addTo(map);
+
+    // The picture sits over the plain map, place names over the
+    // picture, and the wind and the station over everything.
+    map.createPane("sat").style.zIndex = 250;
+    map.createPane("labels").style.zIndex = 350;
+    map.getPane("labels").style.pointerEvents = "none";
+    map.createPane("wind").style.zIndex = 380;
+
+    const [w, s, e, n] = (D.fires && D.fires.bbox) || [73.8, 27.5, 77.7, 32.6];
+    const area = L.latLngBounds([[s, w], [n, e]]);
+    for (let k = 0; k < 2; k++) {
+      RP.frames.push(L.imageOverlay(BLANK, area, {
+        pane: "sat", opacity: 0, interactive: false,
+        attribution: k ? "" : 'Imagery <a href="https://nasa-gibs.github.io/gibs-api-docs/">NASA GIBS</a>, NOAA-20 VIIRS',
+      }).addTo(map));
+    }
+    L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_only_labels/{z}/{x}/{y}{r}.png", {
+      subdomains: "abcd", pane: "labels",
+    }).addTo(map);
+
+    RP.vectors = L.layerGroup().addTo(map);
+    RP.station = L.circleMarker([D.station.lat, D.station.lon],
+      { radius: 7, color: cssVar("--ink"), weight: 3, fillColor: cssVar("--sky"), fillOpacity: 1 }).addTo(map);
+    replayLabel("right");
+    map.fitBounds(area);
+
+    // A new view needs a new picture. While playing, the next day's
+    // picture is cut to the new view anyway.
+    let wait = null;
+    map.on("moveend", () => {
+      if (RP.playing || !RP.win) return;
+      clearTimeout(wait);
+      wait = setTimeout(() => replayFrame(D.history.dates[RP.i]), 150);
+    });
+  }
+
+  // The GetMap request for one day, cut to `view`. Asked for at up
+  // to one and a half times the screen's pixels, so it stays sharp
+  // on a laptop without making every day a large download.
+  function replaySrc(day, layers, view) {
+    const size = RP.map.getSize();
+    if (!size.x || !size.y) return null;
+    const crs = L.CRS.EPSG3857;
+    const sw = crs.project(view.getSouthWest()), ne = crs.project(view.getNorthEast());
+    const width = Math.min(Math.round(size.x * Math.min(window.devicePixelRatio || 1, 1.5)), 1600);
+    const height = Math.round(width * size.y / size.x);
+    const query = [
+      "SERVICE=WMS", "REQUEST=GetMap", "VERSION=1.1.1", `LAYERS=${layers.join(",")}`, "STYLES=",
+      "SRS=EPSG:3857", `BBOX=${[sw.x, sw.y, ne.x, ne.y].map((v) => v.toFixed(0)).join(",")}`,
+      `WIDTH=${width}`, `HEIGHT=${height}`, "FORMAT=image/jpeg", `TIME=${day}`,
+    ];
+    return `${GIBS_WMS}?${query.join("&")}`;
+  }
+
+  // Load a day's picture, then fade it in over the one on screen.
+  // Resolves true once it is showing, false if it never will. A
+  // newer request makes an older one give up quietly.
+  function replayFrame(day) {
+    if (!RP.map) return Promise.resolve(false);
+    const token = ++RP.token;
+    const view = RP.map.getBounds();
+    const status = $("replay-status");
+    return new Promise((resolve) => {
+      let k = RP.first;
+      const slow = setTimeout(() => {
+        if (token === RP.token) status.textContent = "Loading NASA's picture\u2026";
+      }, 400);
+      const finish = (ok, text) => {
+        clearTimeout(slow);
+        if (token === RP.token) status.textContent = text;
+        resolve(ok);
+      };
+      const attempt = () => {
+        const src = replaySrc(day, SAT_TRIES[k], view);
+        if (!src) { finish(false, ""); return; }
+        if (src === RP.urls[RP.front] && RP.frames[RP.front].options.opacity > 0) { finish(true, ""); return; }
+        const img = new Image();
+        img.onload = () => {
+          if (token !== RP.token) { resolve(false); return; }
+          // If the fire layer fails day after day while the picture
+          // loads, stop asking for it first: every miss costs a round
+          // trip before the picture can come.
+          RP.fireMisses = k === 1 ? RP.fireMisses + 1 : k === 0 ? 0 : RP.fireMisses;
+          if (RP.fireMisses >= 2) RP.first = 1;
+          replaySwap(src, view, token);
+          finish(true, SAT_TRIES[k].length > 1 ? "" : "Picture only: NASA's fire layer did not load for this day.");
+        };
+        img.onerror = () => {
+          if (token !== RP.token) { resolve(false); return; }
+          k += 1;
+          if (k < SAT_TRIES.length) { attempt(); return; }
+          // Take the last day's picture down too, or it would sit
+          // under this day's numbers as if it were this day's.
+          for (const f of RP.frames) f.setOpacity(0);
+          finish(false, `NASA's picture for ${dayName(day)} could not be loaded.`);
+        };
+        img.src = src;
+      };
+      attempt();
+    });
+  }
+
+  // Two overlays take turns: the new day loads into the hidden one,
+  // which is then raised and faded in, so the map never flashes
+  // empty between days.
+  function replaySwap(src, view, token) {
+    const b = 1 - RP.front;
+    const back = RP.frames[b], front = RP.frames[RP.front];
+    const show = () => {
+      if (token !== RP.token) return;
+      back.bringToFront();
+      back.setOpacity(1);
+      RP.front = b;
+      setTimeout(() => { if (RP.front === b) front.setOpacity(0); }, 320);
+    };
+    back.setBounds(view);
+    if (RP.urls[b] === src) { show(); return; }
+    back.once("load", show);
+    RP.urls[b] = src;
+    back.setUrl(src);
+  }
+
+  // While playing, the next two days start downloading early. The
+  // browser keeps them, so the overlay finds them already there.
+  function replayPrefetch(i) {
+    if (!RP.map) return;
+    const view = RP.map.getBounds();
+    for (let j = i + 1; j <= Math.min(i + 2, RP.win.i1); j++) {
+      const src = replaySrc(D.history.dates[j], SAT_TRIES[RP.first], view);
+      if (!src) continue;
+      const img = new Image();
+      img.src = src;
+      RP.prefetched.push(img);
+    }
+    RP.prefetched.splice(0, Math.max(0, RP.prefetched.length - 6));
+  }
+
+  function replayWindow(w) {
+    replayPause();
+    RP.win = w;
+    for (const x of RP.windows) x.button.setAttribute("aria-pressed", String(x === w));
+    const strip = $("replay-strip");
+    strip.setAttribute("aria-valuemin", "0");
+    strip.setAttribute("aria-valuemax", String(w.i1 - w.i0));
+    RP.i = w.i1;
+    replaySeasonLine();
+    replayStrip();
+    replayGo(w.i1);
+  }
+
+  // Show day i: the numbers and the strip's cursor straight away,
+  // the picture once it arrives. While the strip is being dragged
+  // the picture waits for the pointer to settle.
+  function replayGo(i, opts) {
+    const w = RP.win;
+    RP.i = Math.min(Math.max(i, w.i0), w.i1);
+    replayRead(RP.i);
+    replayVectors(RP.i);
+    replayCursor(RP.i);
+    const day = D.history.dates[RP.i];
+    clearTimeout(RP.scrub);
+    if ((opts || {}).quick) {
+      RP.scrub = setTimeout(() => replayFrame(day), 140);
+      return Promise.resolve(true);
+    }
+    return replayFrame(day);
+  }
+
+  function replayRead(i) {
+    const H = D.history;
+    const day = H.dates[i];
+    const obs = H.observed[i];
+    $("replay-day").textContent = dayName(day, { weekday: true, year: true });
+    const badge = $("replay-badge");
+    if (badge) {
+      badge.replaceChildren(dayName(day, { weekday: true, short: true, year: true }));
+      if (obs != null) badge.append(el("span", { class: "badge-value" }, String(Math.round(obs))), chip(bandOf(obs)));
+    }
+    const map = $("replay-map");
+    if (map) map.setAttribute("aria-label", `Satellite picture of Punjab and Haryana on ${dayName(day, { year: true })}`);
+
+    const box = $("replay-read");
+    box.replaceChildren();
+    const row = (label, value) => {
+      const dd = el("dd");
+      if (typeof value === "number") {
+        dd.append(`${Math.round(value)}\u00a0\u00b5g/m\u00b3`, chip(bandOf(value)));
+      } else {
+        dd.textContent = value;
+      }
+      box.append(el("dt", {}, label), dd);
+    };
+    if (obs != null) row(H.thin[i] ? "Measured, part of the day" : "Measured", obs);
+    else row("Measured", daysBetween(day, D.today) <= 7 ? "not published yet" : "no reading on record");
+    const p = pawanAt(i);
+    if (p != null) row(H.forecast[i] != null ? "Pawan's forecast" : "Pawan, backtest", p);
+    if (H.cams[i] != null) row("CAMS forecast", H.cams[i]);
+    const fires = (H.fires || [])[i];
+    if (fires != null) row("Fires seen that day", String(fires));
+    const from = (H.wind_dir || [])[i], speed = (H.wind_speed || [])[i];
+    if (from != null && speed != null) {
+      row("Wind", speed < 3 ? `light, ${speed.toFixed(1)}\u00a0km/h` : `from the ${compass(from)}, ${Math.round(speed)}\u00a0km/h`);
+    }
+  }
+
+  // How the two forecasts did over the whole stretch on screen, so a
+  // single day is read against the season and not on its own.
+  function replaySeasonLine() {
+    const H = D.history, w = RP.win;
+    let n = 0, pawan = 0, cams = 0;
+    for (let i = w.i0; i <= w.i1; i++) {
+      const o = H.observed[i], p = pawanAt(i), c = H.cams[i];
+      if (o == null || H.thin[i] || p == null || c == null) continue;
+      n += 1;
+      pawan += Math.abs(p - o);
+      cams += Math.abs(c - o);
+    }
+    $("replay-season").textContent = n >= 5
+      ? `Over the ${n} days here with a full day measured, Pawan's typical miss was ${(pawan / n).toFixed(1)} \u00b5g/m\u00b3 ` +
+        `and CAMS's was ${(cams / n).toFixed(1)}. Pawan's biggest misses come on the days the air suddenly gets much worse.`
+      : "";
+  }
+
+  // That day's wind, drawn the way the fire map draws tomorrow's,
+  // in white so it shows up on a satellite picture.
+  function replayVectors(i) {
+    if (!RP.map) return;
+    RP.vectors.clearLayers();
+    const H = D.history;
+    const from = (H.wind_dir || [])[i], speed = (H.wind_speed || [])[i];
+    // An arrow coming in from the east would end under the label.
+    replayLabel(from != null && speed >= 3 && Math.sin(from * Math.PI / 180) > 0.35 ? "left" : "right");
+    if (from == null || speed == null) return;
+    const F = D.fires || {};
+    const half = F.half_angle || 30, range = F.range_km || 400;
+    const lat = D.station.lat, lon = D.station.lon;
+    const arc = [[lat, lon]];
+    for (let b = from - half; b <= from + half; b += 3) arc.push(destination(lat, lon, b, range));
+    RP.vectors.addLayer(L.polygon(arc, { pane: "wind", color: "#ffffff", weight: 1.2, opacity: 0.75,
+      dashArray: "4 5", fillColor: "#ffffff", fillOpacity: 0.07, interactive: false }));
+    if (speed < 3) return;
+    const tail = destination(lat, lon, from, range * 0.62);
+    const head = destination(lat, lon, from, 22);
+    const back = (from + 180) % 360;  // direction the wind travels
+    const strokes = [[tail, head]];
+    for (const side of [-150, 150]) strokes.push([head, destination(head[0], head[1], back + side, 26)]);
+    for (const [colour, weight, opacity] of [["#0b1218", 6, 0.5], ["#ffffff", 3, 1]]) {
+      for (const pts of strokes) {
+        RP.vectors.addLayer(L.polyline(pts, { pane: "wind", color: colour, weight, opacity, lineCap: "round", interactive: false }));
+      }
+    }
+  }
+
+  function replayLabel(side) {
+    if (!RP.station || RP.labelSide === side) return;
+    RP.labelSide = side;
+    RP.station.unbindTooltip().bindTooltip("Patiala", { permanent: true, direction: side,
+      offset: [side === "left" ? -10 : 10, 0], className: "station-label" });
+  }
+
+  // The stretch on screen as a small chart that doubles as the
+  // timeline: the three lines, the fire count as bars underneath,
+  // and a cursor on the day being shown.
+  function replayStrip() {
+    const H = D.history, w = RP.win;
+    const box = $("replay-strip");
+    box.replaceChildren();
+    const W = box.clientWidth || 800, Ht = box.clientHeight || 130;
+    const m = { l: 38, r: 12, t: 10, b: 24 };
+    const n = w.i1 - w.i0;
+    const values = [];
+    for (let i = w.i0; i <= w.i1; i++) {
+      for (const v of [H.observed[i], pawanAt(i), H.cams[i]]) if (v != null) values.push(v);
+    }
+    const top = Math.max(40, ...values) * 1.08;
+    const x = (i) => m.l + ((i - w.i0) / n) * (W - m.l - m.r);
+    const y = (v) => Ht - m.b - (v / top) * (Ht - m.t - m.b);
+    const root = svg("svg", { viewBox: `0 0 ${W} ${Ht}`, "aria-hidden": "true" });
+
+    // Fires on a scale of their own, up to under half the height.
+    const fires = H.fires || [];
+    let most = 0;
+    for (let i = w.i0; i <= w.i1; i++) most = Math.max(most, fires[i] || 0);
+    if (most > 0) {
+      const bw = Math.max(1.5, ((W - m.l - m.r) / (n + 1)) * 0.7);
+      const tall = (Ht - m.t - m.b) * 0.45;
+      for (let i = w.i0; i <= w.i1; i++) {
+        if (!fires[i]) continue;
+        const h = (fires[i] / most) * tall;
+        root.append(svg("rect", { x: x(i) - bw / 2, y: Ht - m.b - h, width: bw, height: h, fill: cssVar("--ember"), opacity: 0.25 }));
+      }
+    }
+
+    let step = niceStep(top);
+    if (top / step > 4) step *= 2;
+    for (let v = step; v < top; v += step) {
+      root.append(svg("line", { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), class: "grid" }));
+      const t = svg("text", { x: m.l - 7, y: y(v) + 4, "text-anchor": "end", class: "axis" });
+      t.textContent = v;
+      root.append(t);
+    }
+    for (let i = w.i0; i <= w.i1; i++) {
+      const date = parseDay(H.dates[i]).getUTCDate();
+      if (date !== 1 && date !== 15) continue;
+      const t = svg("text", { x: x(i), y: Ht - 7, "text-anchor": "middle", class: "axis" });
+      t.textContent = dayName(H.dates[i], { short: true });
+      root.append(t);
+    }
+
+    const path = (get) => {
+      let d = "", pen = false;
+      for (let i = w.i0; i <= w.i1; i++) {
+        const v = get(i);
+        if (v == null) { pen = false; continue; }
+        d += `${pen ? "L" : "M"}${x(i).toFixed(1)},${y(v).toFixed(1)}`;
+        pen = true;
+      }
+      return d;
+    };
+    root.append(svg("path", { d: path((i) => H.cams[i]), fill: "none", stroke: cssVar("--cams"), "stroke-width": 1.4,
+      "stroke-dasharray": "4 3", "stroke-linejoin": "round" }));
+    root.append(svg("path", { d: path(pawanAt), fill: "none", stroke: cssVar("--pawan"), "stroke-width": 2, "stroke-linejoin": "round" }));
+    root.append(svg("path", { d: path((i) => H.observed[i]), fill: "none", stroke: cssVar("--observed"), "stroke-width": 1.8,
+      "stroke-linejoin": "round" }));
+
+    const line = svg("line", { y1: m.t, y2: Ht - m.b, stroke: cssVar("--ink"), "stroke-width": 1.5 });
+    root.append(line);
+    const dots = {};
+    for (const [key, colour] of [["cams", "--cams"], ["pawan", "--pawan"], ["obs", "--observed"]]) {
+      dots[key] = svg("circle", { r: 3.6, fill: cssVar(colour), stroke: cssVar("--surface"), "stroke-width": 1.5 });
+      root.append(dots[key]);
+    }
+    box.append(root);
+    RP.cursor = { root, line, dots, x, y, W,
+      at: (px) => w.i0 + Math.round(((px - m.l) / (W - m.l - m.r)) * n) };
+    replayCursor(RP.i);
+  }
+
+  function replayCursor(i) {
+    const c = RP.cursor;
+    if (!c) return;
+    const H = D.history;
+    c.line.setAttribute("x1", c.x(i));
+    c.line.setAttribute("x2", c.x(i));
+    const put = (dot, v) => {
+      dot.setAttribute("visibility", v == null ? "hidden" : "visible");
+      if (v != null) { dot.setAttribute("cx", c.x(i)); dot.setAttribute("cy", c.y(v)); }
+    };
+    put(c.dots.cams, H.cams[i]);
+    put(c.dots.pawan, pawanAt(i));
+    put(c.dots.obs, H.observed[i]);
+    const strip = $("replay-strip");
+    strip.setAttribute("aria-valuenow", String(i - RP.win.i0));
+    strip.setAttribute("aria-valuetext", dayName(H.dates[i], { year: true }));
+  }
+
+  // Drag along the strip, or use the arrow keys on it, to move
+  // through the days. Space plays and pauses.
+  function replayStripEvents() {
+    const strip = $("replay-strip");
+    strip.tabIndex = 0;
+    strip.setAttribute("role", "slider");
+    strip.setAttribute("aria-label", "Day to show. The arrow keys move a day at a time, and space plays or pauses.");
+    const pick = (evt) => {
+      const c = RP.cursor;
+      if (!c) return null;
+      const r = c.root.getBoundingClientRect();
+      if (!r.width) return null;
+      return c.at((evt.clientX - r.left) * (c.W / r.width));
+    };
+    strip.addEventListener("pointerdown", (e) => {
+      const i = pick(e);
+      if (i == null) return;
+      replayPause();
+      RP.dragging = true;
+      try { strip.setPointerCapture(e.pointerId); } catch (err) { /* not every pointer can be captured */ }
+      replayGo(i, { quick: true });
+    });
+    strip.addEventListener("pointermove", (e) => {
+      if (!RP.dragging) return;
+      const i = pick(e);
+      if (i != null && i !== RP.i) replayGo(i, { quick: true });
+    });
+    const stop = () => { RP.dragging = false; };
+    strip.addEventListener("pointerup", stop);
+    strip.addEventListener("pointercancel", stop);
+    strip.addEventListener("keydown", (e) => {
+      const moves = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1 };
+      if (e.key in moves) {
+        e.preventDefault();
+        replayPause();
+        replayGo(RP.i + moves[e.key], { quick: true });
+      } else if (e.key === "Home" || e.key === "End") {
+        e.preventDefault();
+        replayPause();
+        replayGo(e.key === "Home" ? RP.win.i0 : RP.win.i1);
+      } else if (e.key === " ") {
+        e.preventDefault();
+        if (RP.playing) replayPause(); else replayPlay();
+      }
+    });
+  }
+
+  // Playing moves a day at a time, but never faster than the
+  // pictures arrive, and never stalls for long on a slow one.
+  function replayPlay() {
+    if (RP.playing) return;
+    RP.playing = true;
+    RP.session += 1;
+    const b = $("replay-play");
+    b.textContent = "Pause";
+    b.setAttribute("aria-pressed", "true");
+    if (RP.i >= RP.win.i1) replayAdvance(RP.win.i0);
+    else replayTick();
+  }
+
+  function replayPause() {
+    if (!RP.playing) return;
+    RP.playing = false;
+    RP.session += 1;
+    clearTimeout(RP.timer);
+    const b = $("replay-play");
+    b.textContent = "Play";
+    b.setAttribute("aria-pressed", "false");
+  }
+
+  function replayTick() {
+    if (!RP.playing) return;
+    if (RP.i >= RP.win.i1) { replayPause(); return; }
+    replayAdvance(RP.i + 1);
+  }
+
+  function replayAdvance(i) {
+    const session = RP.session;
+    const started = performance.now();
+    replayPrefetch(i);
+    const cap = new Promise((resolve) => setTimeout(resolve, REPLAY_WAIT_MS));
+    Promise.race([replayGo(i), cap]).then(() => {
+      if (!RP.playing || session !== RP.session) return;
+      RP.timer = setTimeout(replayTick, Math.max(0, REPLAY_STEP_MS - (performance.now() - started)));
+    });
+  }
+
+  // ---------------------------------------------------------------
   // what goes into the number, and the what-if sliders
 
   // How each reading becomes model inputs. This repeats
@@ -1253,9 +1818,13 @@
       try { part(); } catch (err) { console.error(part.name || "section", err); }
     }
     // Leaflet is deferred like this script, but may still be on its
-    // way; the map waits for the page's load event if it has to.
-    const map = () => { try { renderFires(); } catch (err) { console.error("map", err); } };
-    if (document.readyState === "complete") map(); else window.addEventListener("load", map, { once: true });
+    // way; the maps wait for the page's load event if they have to.
+    const maps = () => {
+      for (const part of [renderFires, renderReplay]) {
+        try { part(); } catch (err) { console.error(part.name, err); }
+      }
+    };
+    if (document.readyState === "complete") maps(); else window.addEventListener("load", maps, { once: true });
   }
 
   fetch("data.json", { cache: "no-cache" })
