@@ -253,6 +253,63 @@ p { margin: 0 0 0.75rem; }
 }
 .station-label::before { display: none; }
 
+/* --- the smoke season, from space -------------------------------- */
+
+.replay-bar {
+  display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem;
+  align-items: center; justify-content: space-between;
+  margin: 1rem 0 0;
+}
+.replay-buttons { display: flex; align-items: center; gap: 0.5rem; }
+.replay-play { min-width: 6.5rem; }
+.replay-step {
+  font: inherit; font-size: 1.35rem; line-height: 1;
+  width: 2.3rem; height: 2.3rem; padding: 0 0 0.15rem;
+  border: 1px solid var(--line); border-radius: 50%;
+  background: var(--surface); color: var(--ink); cursor: pointer;
+}
+.replay-step:hover { border-color: var(--pawan); color: var(--pawan); }
+
+.replay-frame { position: relative; }
+/* its own stacking context, so the date badge can sit above Leaflet's panes */
+.replay-frame .map { isolation: isolate; background: #0b1218; }
+.leaflet-sat-pane img { transition: opacity 260ms ease; }
+
+.replay-badge, .replay-status {
+  position: absolute; z-index: 2; left: 0.75rem; margin: 0;
+  pointer-events: none; color: #fff; background: rgba(11, 18, 24, 0.74);
+  border-radius: 8px; max-width: calc(100% - 1.5rem);
+}
+.replay-badge {
+  top: 0.75rem; padding: 0.35rem 0.7rem;
+  display: flex; align-items: center; gap: 0.5rem;
+  font-weight: 650; font-stretch: 110%; font-variant-numeric: tabular-nums;
+}
+.replay-badge:empty, .replay-status:empty { display: none; }
+.badge-value { font-weight: 760; margin-left: 0.25rem; }
+.replay-badge .chip { font-size: 0.75rem; padding: 0.05rem 0.5rem; }
+.replay-status { bottom: 2rem; padding: 0.25rem 0.6rem; font-size: 0.85rem; }
+
+.replay-day { font-weight: 650; font-stretch: 110%; font-size: 1.15rem; margin: 0 0 0.6rem; }
+.replay-read { display: grid; grid-template-columns: auto 1fr; gap: 0.5rem 1rem; margin: 0 0 1rem; align-items: center; }
+.replay-read dt { color: var(--muted); }
+.replay-read dd { margin: 0; font-variant-numeric: tabular-nums; }
+.replay-read .chip { font-size: 0.78rem; padding: 0.08rem 0.55rem; margin-left: 0.5rem; }
+
+.replay-strip {
+  height: 130px; margin-top: 1rem;
+  border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface);
+  cursor: ew-resize; touch-action: pan-y; user-select: none;
+}
+.replay-strip svg { display: block; width: 100%; height: 100%; }
+.replay-legend { display: flex; flex-wrap: wrap; gap: 0.3rem 1.25rem; margin-top: 0.55rem; font-size: 0.875rem; color: var(--muted); }
+.replay-legend > span { display: inline-flex; align-items: center; gap: 0.45rem; }
+.swatch.fire { width: 10px; height: 12px; border: 0; background: var(--ember); opacity: 0.45; }
+
+@media (prefers-reduced-motion: reduce) {
+  .leaflet-sat-pane img { transition: none; }
+}
+
 /* --- drivers ----------------------------------------------------- */
 
 .why-head {
