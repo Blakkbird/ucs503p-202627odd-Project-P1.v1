@@ -1,12 +1,12 @@
 {
- "generated_at": "2026-11-22T15:41:26+05:30",
- "backtest_on": "2026-11-22",
+ "generated_at": "2026-11-29T16:24:16+05:30",
+ "backtest_on": "2026-11-29",
  "reference_age": 2,
  "window": {
   "first": "2025-04-03",
-  "last": "2026-11-21"
+  "last": "2026-11-28"
  },
- "days": 485,
+ "days": 491,
  "sklearn": true,
  "rule": {
   "burning_gain": 0.03,
@@ -23,12 +23,12 @@
    "sklearn": false,
    "shippable": false,
    "overall": {
-    "n": 485,
-    "mae": 10.534,
-    "rmse": 16.208,
-    "bias": -0.278,
-    "band_hit_rate": 0.709,
-    "r": 0.744
+    "n": 491,
+    "mae": 10.521,
+    "rmse": 16.155,
+    "bias": -0.345,
+    "band_hit_rate": 0.705,
+    "r": 0.748
    },
    "calm": {
     "n": 394,
@@ -39,12 +39,12 @@
     "r": 0.734
    },
    "burning": {
-    "n": 91,
-    "mae": 16.337,
-    "rmse": 24.849,
-    "bias": -2.341,
-    "band_hit_rate": 0.615,
-    "r": 0.612
+    "n": 97,
+    "mae": 15.911,
+    "rmse": 24.225,
+    "bias": -2.547,
+    "band_hit_rate": 0.598,
+    "r": 0.613
    },
    "skill": {
     "overall": 0.0,
@@ -62,12 +62,12 @@
    "sklearn": false,
    "shippable": false,
    "overall": {
-    "n": 485,
-    "mae": 18.483,
-    "rmse": 23.254,
-    "bias": 3.496,
+    "n": 491,
+    "mae": 18.623,
+    "rmse": 23.365,
+    "bias": 3.087,
     "band_hit_rate": 0.334,
-    "r": 0.092
+    "r": 0.079
    },
    "calm": {
     "n": 394,
@@ -78,17 +78,17 @@
     "r": 0.43
    },
    "burning": {
-    "n": 91,
-    "mae": 27.33,
-    "rmse": 35.195,
-    "bias": -20.952,
-    "band_hit_rate": 0.319,
-    "r": 0.26
+    "n": 97,
+    "mae": 27.493,
+    "rmse": 34.952,
+    "bias": -21.509,
+    "band_hit_rate": 0.32,
+    "r": 0.268
    },
    "skill": {
-    "overall": -0.7546,
+    "overall": -0.7701,
     "calm": -0.7881,
-    "burning": -0.6729
+    "burning": -0.7279
    },
    "shipped": false,
    "verdict": "Baseline"
@@ -101,12 +101,12 @@
    "sklearn": false,
    "shippable": false,
    "overall": {
-    "n": 485,
-    "mae": 41.59,
-    "rmse": 49.634,
-    "bias": 38.725,
-    "band_hit_rate": 0.14,
-    "r": 0.416
+    "n": 491,
+    "mae": 41.613,
+    "rmse": 49.704,
+    "bias": 38.775,
+    "band_hit_rate": 0.141,
+    "r": 0.424
    },
    "calm": {
     "n": 394,
@@ -117,17 +117,17 @@
     "r": 0.484
    },
    "burning": {
-    "n": 91,
-    "mae": 31.067,
-    "rmse": 37.061,
-    "bias": 22.731,
-    "band_hit_rate": 0.253,
-    "r": 0.342
+    "n": 97,
+    "mae": 31.834,
+    "rmse": 38.419,
+    "bias": 23.976,
+    "band_hit_rate": 0.247,
+    "r": 0.329
    },
    "skill": {
-    "overall": -2.9482,
+    "overall": -2.9552,
     "calm": -3.788,
-    "burning": -0.9016
+    "burning": -1.0008
    },
    "shipped": false,
    "verdict": "Baseline"
@@ -140,12 +140,12 @@
    "sklearn": false,
    "shippable": true,
    "overall": {
-    "n": 485,
-    "mae": 13.81,
-    "rmse": 21.691,
-    "bias": 0.391,
-    "band_hit_rate": 0.614,
-    "r": 0.57
+    "n": 491,
+    "mae": 13.983,
+    "rmse": 21.872,
+    "bias": 0.598,
+    "band_hit_rate": 0.611,
+    "r": 0.577
    },
    "calm": {
     "n": 394,
@@ -156,17 +156,17 @@
     "r": 0.674
    },
    "burning": {
-    "n": 91,
-    "mae": 24.144,
-    "rmse": 32.842,
-    "bias": -14.844,
-    "band_hit_rate": 0.396,
-    "r": 0.368
+    "n": 97,
+    "mae": 24.379,
+    "rmse": 32.875,
+    "bias": -12.855,
+    "band_hit_rate": 0.392,
+    "r": 0.357
    },
    "skill": {
-    "overall": -0.311,
+    "overall": -0.3291,
     "calm": -0.2425,
-    "burning": -0.4779
+    "burning": -0.5322
    },
    "shipped": false,
    "verdict": "Not clearly better in burning season"
@@ -179,12 +179,12 @@
    "sklearn": false,
    "shippable": true,
    "overall": {
-    "n": 485,
-    "mae": 9.217,
-    "rmse": 14.479,
-    "bias": -0.293,
-    "band_hit_rate": 0.74,
-    "r": 0.779
+    "n": 491,
+    "mae": 9.271,
+    "rmse": 14.472,
+    "bias": -0.297,
+    "band_hit_rate": 0.739,
+    "r": 0.781
    },
    "calm": {
     "n": 394,
@@ -195,17 +195,17 @@
     "r": 0.766
    },
    "burning": {
-    "n": 91,
-    "mae": 14.585,
-    "rmse": 22.272,
-    "bias": -7.036,
-    "band_hit_rate": 0.615,
-    "r": 0.679
+    "n": 97,
+    "mae": 14.527,
+    "rmse": 21.847,
+    "bias": -6.638,
+    "band_hit_rate": 0.619,
+    "r": 0.668
    },
    "skill": {
-    "overall": 0.125,
+    "overall": 0.1188,
     "calm": 0.1324,
-    "burning": 0.1072
+    "burning": 0.087
    },
    "shipped": true,
    "verdict": "Shipped"
@@ -218,12 +218,12 @@
    "sklearn": false,
    "shippable": true,
    "overall": {
-    "n": 485,
-    "mae": 9.042,
-    "rmse": 14.248,
-    "bias": -0.185,
-    "band_hit_rate": 0.744,
-    "r": 0.786
+    "n": 491,
+    "mae": 9.095,
+    "rmse": 14.249,
+    "bias": -0.144,
+    "band_hit_rate": 0.743,
+    "r": 0.788
    },
    "calm": {
     "n": 394,
@@ -234,24 +234,24 @@
     "r": 0.765
    },
    "burning": {
-    "n": 91,
-    "mae": 13.713,
-    "rmse": 21.513,
-    "bias": -5.431,
-    "band_hit_rate": 0.626,
-    "r": 0.688
+    "n": 97,
+    "mae": 13.695,
+    "rmse": 21.141,
+    "bias": -4.899,
+    "band_hit_rate": 0.629,
+    "r": 0.678
    },
    "skill": {
-    "overall": 0.1416,
+    "overall": 0.1355,
     "calm": 0.1339,
-    "burning": 0.1606
+    "burning": 0.1393
    },
    "shipped": false,
    "robust": {
     "2": 0.981,
-    "3": 1.1461,
-    "4": 1.5785,
-    "5": 0.9929
+    "3": 1.1439,
+    "4": 1.5699,
+    "5": 0.9941
    },
    "verdict": "Breaks down with 4-day-old readings"
   },
@@ -263,12 +263,12 @@
    "sklearn": false,
    "shippable": true,
    "overall": {
-    "n": 485,
-    "mae": 9.033,
-    "rmse": 14.415,
-    "bias": -0.554,
-    "band_hit_rate": 0.757,
-    "r": 0.781
+    "n": 491,
+    "mae": 9.094,
+    "rmse": 14.419,
+    "bias": -0.52,
+    "band_hit_rate": 0.754,
+    "r": 0.784
    },
    "calm": {
     "n": 394,
@@ -279,17 +279,17 @@
     "r": 0.759
    },
    "burning": {
-    "n": 91,
-    "mae": 14.463,
-    "rmse": 21.504,
-    "bias": -3.96,
-    "band_hit_rate": 0.626,
-    "r": 0.68
+    "n": 97,
+    "mae": 14.432,
+    "rmse": 21.147,
+    "bias": -3.58,
+    "band_hit_rate": 0.619,
+    "r": 0.674
    },
    "skill": {
-    "overall": 0.1425,
+    "overall": 0.1356,
     "calm": 0.1539,
-    "burning": 0.1147
+    "burning": 0.093
    },
    "shipped": false,
    "verdict": "Not clearly better in burning season"
@@ -302,12 +302,12 @@
    "sklearn": false,
    "shippable": true,
    "overall": {
-    "n": 485,
-    "mae": 10.078,
-    "rmse": 15.399,
-    "bias": -0.412,
+    "n": 491,
+    "mae": 10.059,
+    "rmse": 15.348,
+    "bias": -0.461,
     "band_hit_rate": 0.709,
-    "r": 0.743
+    "r": 0.749
    },
    "calm": {
     "n": 394,
@@ -318,17 +318,17 @@
     "r": 0.747
    },
    "burning": {
-    "n": 91,
-    "mae": 17.188,
-    "rmse": 24.611,
-    "bias": -5.38,
-    "band_hit_rate": 0.495,
-    "r": 0.553
+    "n": 97,
+    "mae": 16.655,
+    "rmse": 23.979,
+    "bias": -5.319,
+    "band_hit_rate": 0.505,
+    "r": 0.555
    },
    "skill": {
-    "overall": 0.0433,
+    "overall": 0.0439,
     "calm": 0.0824,
-    "burning": -0.0521
+    "burning": -0.0468
    },
    "shipped": false,
    "verdict": "Not clearly better in burning season"
@@ -341,12 +341,12 @@
    "sklearn": true,
    "shippable": false,
    "overall": {
-    "n": 485,
-    "mae": 9.694,
-    "rmse": 15.293,
-    "bias": -1.629,
-    "band_hit_rate": 0.724,
-    "r": 0.759
+    "n": 491,
+    "mae": 9.708,
+    "rmse": 15.265,
+    "bias": -1.723,
+    "band_hit_rate": 0.721,
+    "r": 0.763
    },
    "calm": {
     "n": 394,
@@ -357,17 +357,17 @@
     "r": 0.75
    },
    "burning": {
-    "n": 91,
-    "mae": 16.354,
-    "rmse": 24.473,
-    "bias": -10.114,
-    "band_hit_rate": 0.538,
+    "n": 97,
+    "mae": 16.014,
+    "rmse": 23.917,
+    "bias": -10.063,
+    "band_hit_rate": 0.536,
     "r": 0.638
    },
    "skill": {
-    "overall": 0.0797,
+    "overall": 0.0773,
     "calm": 0.1129,
-    "burning": -0.001
+    "burning": -0.0065
    },
    "shipped": false,
    "verdict": "Benchmark: needs scikit-learn"
@@ -380,12 +380,12 @@
    "sklearn": true,
    "shippable": false,
    "overall": {
-    "n": 485,
-    "mae": 10.413,
-    "rmse": 15.604,
-    "bias": -0.416,
-    "band_hit_rate": 0.707,
-    "r": 0.736
+    "n": 491,
+    "mae": 10.431,
+    "rmse": 15.589,
+    "bias": -0.503,
+    "band_hit_rate": 0.705,
+    "r": 0.74
    },
    "calm": {
     "n": 394,
@@ -396,17 +396,17 @@
     "r": 0.727
    },
    "burning": {
-    "n": 91,
-    "mae": 16.921,
-    "rmse": 23.833,
-    "bias": -6.737,
-    "band_hit_rate": 0.56,
-    "r": 0.604
+    "n": 97,
+    "mae": 16.611,
+    "rmse": 23.357,
+    "bias": -6.782,
+    "band_hit_rate": 0.557,
+    "r": 0.602
    },
    "skill": {
-    "overall": 0.0115,
+    "overall": 0.0086,
     "calm": 0.0309,
-    "burning": -0.0357
+    "burning": -0.044
    },
    "shipped": false,
    "verdict": "Benchmark: needs scikit-learn"
@@ -419,12 +419,12 @@
    "sklearn": true,
    "shippable": false,
    "overall": {
-    "n": 485,
-    "mae": 10.462,
-    "rmse": 16.393,
-    "bias": 0.194,
-    "band_hit_rate": 0.724,
-    "r": 0.711
+    "n": 491,
+    "mae": 10.513,
+    "rmse": 16.385,
+    "bias": 0.186,
+    "band_hit_rate": 0.721,
+    "r": 0.716
    },
    "calm": {
     "n": 394,
@@ -435,17 +435,17 @@
     "r": 0.689
    },
    "burning": {
-    "n": 91,
-    "mae": 15.859,
-    "rmse": 23.909,
-    "bias": -5.623,
-    "band_hit_rate": 0.626,
-    "r": 0.598
+    "n": 97,
+    "mae": 15.786,
+    "rmse": 23.486,
+    "bias": -5.306,
+    "band_hit_rate": 0.619,
+    "r": 0.594
    },
    "skill": {
-    "overall": 0.0068,
+    "overall": 0.0008,
     "calm": -0.0023,
-    "burning": 0.0293
+    "burning": 0.0079
    },
    "shipped": false,
    "verdict": "Benchmark: needs scikit-learn"
@@ -458,12 +458,12 @@
    "sklearn": true,
    "shippable": false,
    "overall": {
-    "n": 485,
-    "mae": 9.296,
-    "rmse": 14.66,
-    "bias": -0.784,
-    "band_hit_rate": 0.726,
-    "r": 0.774
+    "n": 491,
+    "mae": 9.318,
+    "rmse": 14.633,
+    "bias": -0.832,
+    "band_hit_rate": 0.725,
+    "r": 0.778
    },
    "calm": {
     "n": 394,
@@ -474,17 +474,17 @@
     "r": 0.765
    },
    "burning": {
-    "n": 91,
-    "mae": 14.959,
-    "rmse": 23.019,
-    "bias": -7.386,
-    "band_hit_rate": 0.582,
-    "r": 0.653
+    "n": 97,
+    "mae": 14.716,
+    "rmse": 22.505,
+    "bias": -7.219,
+    "band_hit_rate": 0.588,
+    "r": 0.648
    },
    "skill": {
-    "overall": 0.1175,
+    "overall": 0.1143,
     "calm": 0.1311,
-    "burning": 0.0843
+    "burning": 0.0751
    },
    "shipped": false,
    "verdict": "Benchmark: needs scikit-learn"
@@ -493,126 +493,126 @@
  "by_age": [
   {
    "age": 2,
-   "days": 485,
-   "mae": 9.217,
-   "persistence_mae": 10.534,
-   "skill": 0.125,
+   "days": 491,
+   "mae": 9.271,
+   "persistence_mae": 10.521,
+   "skill": 0.1188,
    "calm_skill": 0.1324,
-   "burning_skill": 0.1072,
-   "obs_weight": 0.1952
+   "burning_skill": 0.087,
+   "obs_weight": 0.1872
   },
   {
    "age": 3,
-   "days": 475,
-   "mae": 9.609,
-   "persistence_mae": 11.532,
-   "skill": 0.1668,
+   "days": 481,
+   "mae": 9.665,
+   "persistence_mae": 11.52,
+   "skill": 0.161,
    "calm_skill": 0.1588,
-   "burning_skill": 0.1853,
-   "obs_weight": 0.1678
+   "burning_skill": 0.1661,
+   "obs_weight": 0.1654
   },
   {
    "age": 4,
-   "days": 473,
-   "mae": 9.994,
-   "persistence_mae": 12.769,
-   "skill": 0.2173,
+   "days": 479,
+   "mae": 10.032,
+   "persistence_mae": 12.737,
+   "skill": 0.2124,
    "calm_skill": 0.2156,
-   "burning_skill": 0.2216,
-   "obs_weight": 0.1457
+   "burning_skill": 0.2044,
+   "obs_weight": 0.1471
   },
   {
    "age": 5,
-   "days": 470,
-   "mae": 10.042,
-   "persistence_mae": 13.106,
-   "skill": 0.2338,
+   "days": 476,
+   "mae": 10.064,
+   "persistence_mae": 13.093,
+   "skill": 0.2313,
    "calm_skill": 0.2328,
-   "burning_skill": 0.2364,
-   "obs_weight": 0.1117
+   "burning_skill": 0.2277,
+   "obs_weight": 0.1217
   },
   {
    "age": 6,
-   "days": 467,
-   "mae": 10.178,
-   "persistence_mae": 13.524,
-   "skill": 0.2474,
+   "days": 473,
+   "mae": 10.195,
+   "persistence_mae": 13.521,
+   "skill": 0.246,
    "calm_skill": 0.2457,
-   "burning_skill": 0.2521,
-   "obs_weight": 0.1051
+   "burning_skill": 0.2465,
+   "obs_weight": 0.1056
   },
   {
    "age": 7,
-   "days": 465,
-   "mae": 10.55,
-   "persistence_mae": 14.217,
-   "skill": 0.2579,
+   "days": 471,
+   "mae": 10.572,
+   "persistence_mae": 14.199,
+   "skill": 0.2554,
    "calm_skill": 0.2708,
-   "burning_skill": 0.2234,
-   "obs_weight": 0.065
+   "burning_skill": 0.2158,
+   "obs_weight": 0.0862
   }
  ],
  "live": {
   "analogs": {
-   "n": 8,
-   "mae": 12.62,
-   "shipped_mae": 12.35
+   "n": 9,
+   "mae": 11.53,
+   "shipped_mae": 12.04
   },
   "cams_rescale": {
-   "n": 8,
-   "mae": 21.96,
-   "shipped_mae": 12.35
+   "n": 9,
+   "mae": 25.47,
+   "shipped_mae": 12.04
   },
   "climatology": {
-   "n": 8,
-   "mae": 24.05,
-   "shipped_mae": 12.35
+   "n": 9,
+   "mae": 24.63,
+   "shipped_mae": 12.04
   },
   "ensemble": {
-   "n": 8,
-   "mae": 12.76,
-   "shipped_mae": 12.35
+   "n": 9,
+   "mae": 11.74,
+   "shipped_mae": 12.04
   },
   "gradient_boosting": {
-   "n": 8,
-   "mae": 15.44,
-   "shipped_mae": 12.35
+   "n": 9,
+   "mae": 14.36,
+   "shipped_mae": 12.04
   },
   "neural_net": {
-   "n": 8,
-   "mae": 12.96,
-   "shipped_mae": 12.35
+   "n": 9,
+   "mae": 11.9,
+   "shipped_mae": 12.04
   },
   "persistence": {
-   "n": 8,
-   "mae": 10.56,
-   "shipped_mae": 12.35
+   "n": 9,
+   "mae": 10.24,
+   "shipped_mae": 12.04
   },
   "random_forest": {
-   "n": 8,
-   "mae": 12.38,
-   "shipped_mae": 12.35
+   "n": 9,
+   "mae": 11.32,
+   "shipped_mae": 12.04
   },
   "raw_cams": {
-   "n": 8,
-   "mae": 33.19,
-   "shipped_mae": 12.35
+   "n": 9,
+   "mae": 39.11,
+   "shipped_mae": 12.04
   },
   "ridge": {
-   "n": 8,
-   "mae": 12.35,
-   "shipped_mae": 12.35
+   "n": 9,
+   "mae": 12.04,
+   "shipped_mae": 12.04
   },
   "ridge_recent": {
-   "n": 5,
-   "mae": 14.96,
-   "shipped_mae": 14.47
+   "n": 6,
+   "mae": 13.97,
+   "shipped_mae": 13.66
   },
   "ridge_smoke": {
-   "n": 8,
-   "mae": 13.14,
-   "shipped_mae": 12.35
+   "n": 9,
+   "mae": 12.99,
+   "shipped_mae": 12.04
   }
  },
- "updated_at": "2026-11-28T16:15:45+05:30"
+ "updated_at": "2026-11-29T16:24:16+05:30"
 }
