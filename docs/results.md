@@ -58,14 +58,14 @@ compared with each other but not read as physics.
 
 | Feature | Weight |
 | --- | ---: |
-| `obs_recent_log` | +0.187 |
-| `cams_log` | +0.150 |
-| `rh` | -0.140 |
-| `fire_log` | +0.113 |
-| `temp` | -0.090 |
-| `wind_speed` | -0.076 |
-| `wind_u` | +0.045 |
-| `burning` | +0.039 |
+| `cams_log` | +0.160 |
+| `rh` | -0.151 |
+| `obs_recent_log` | +0.147 |
+| `fire_log` | +0.131 |
+| `temp` | -0.096 |
+| `wind_speed` | -0.086 |
+| `wind_u` | +0.055 |
+| `burning` | +0.040 |
 | `wind_v` | -0.021 |
 
 
@@ -131,13 +131,13 @@ model fitted at that age.
 
 | Days ahead | Reading age | Days | Pawan MAE | Persistence MAE | Skill | Range held |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1 | 2 days | 492 | 9.30 | 10.54 | +11.8% | 373 of 462 |
-| 2 | 3 days | 482 | 9.72 | 11.51 | +15.6% | 365 of 452 |
-| 3 | 4 days | 480 | 10.14 | 12.77 | +20.6% | 368 of 450 |
+| 1 | 4 days | 480 | 10.06 | 12.77 | +21.2% | 369 of 450 |
+| 2 | 5 days | 477 | 9.82 | 13.09 | +25.0% | 366 of 447 |
+| 3 | 6 days | 474 | 10.09 | 13.51 | +25.3% | 365 of 444 |
 
 ## Likely range
 
-The likely range is the middle 80% of the backtest's own errors, taken out of sample and per season, so four days in five should land inside it. Sized only from the days before it, the range held the measured value on **373 of 462** backtest days (81%), and on 72 of 98 in burning season (74%), where the first days of a season have the fewest errors to size from.
+The likely range is the middle 80% of the backtest's own errors, taken out of sample and per season, so four days in five should land inside it. Sized only from the days before it, the range held the measured value on **369 of 450** backtest days (82%), and on 65 of 93 in burning season (70%), where the first days of a season have the fewest errors to size from.
 
 ## Limitations
 
