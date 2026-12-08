@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T17:27:16+05:30",
+  "generated_at": "2026-12-08T19:05:40+05:30",
   "model": {
     "alpha": 30.0,
     "features": [
@@ -13,8 +13,8 @@
       "wind_v",
       "fire_log"
     ],
-    "fitted_rows": 527,
-    "obs_age": 3
+    "fitted_rows": 538,
+    "obs_age": 2
   },
   "predictions": [
     {
@@ -1513,8 +1513,8 @@
       "issued_at": "2026-12-06T16:14+05:30",
       "pm25": 37.3,
       "band": "Satisfactory",
-      "actual": null,
-      "error": null,
+      "actual": 30.4,
+      "error": 6.9,
       "interval": [
         23.61,
         49.69
@@ -1527,7 +1527,8 @@
         "obs_day": "2026-12-05",
         "persistence_operational": 85.7,
         "forecast_provenance_live": true
-      }
+      },
+      "band_hit": true
     },
     {
       "date": "2026-12-08",
@@ -1548,6 +1549,28 @@
         "obs_age_days": 3.0,
         "obs_day": "2026-12-05",
         "persistence_operational": 85.7,
+        "forecast_provenance_live": true
+      }
+    },
+    {
+      "date": "2026-12-09",
+      "issued": "2026-12-08",
+      "issued_at": "2026-12-08T19:05+05:30",
+      "pm25": 34.71,
+      "band": "Satisfactory",
+      "actual": null,
+      "error": null,
+      "interval": [
+        21.95,
+        46.25
+      ],
+      "range_method": "calibrated",
+      "inputs": {
+        "cams_log": 4.1135,
+        "cams_pm25": 60.16,
+        "obs_age_days": 2.0,
+        "obs_day": "2026-12-07",
+        "persistence_operational": 30.4,
         "forecast_provenance_live": true
       }
     }
@@ -2245,8 +2268,8 @@
       "issued_at": "2026-12-05T16:33+05:30",
       "pm25": 33.72,
       "band": "Satisfactory",
-      "actual": null,
-      "error": null,
+      "actual": 30.4,
+      "error": 3.32,
       "interval": [
         19.98,
         44.9
@@ -2260,7 +2283,8 @@
         "persistence_operational": 73.2,
         "forecast_provenance_live": true
       },
-      "horizon": 2
+      "horizon": 2,
+      "band_hit": true
     },
     {
       "date": "2026-12-07",
@@ -2268,8 +2292,8 @@
       "issued_at": "2026-12-04T09:00+05:30",
       "pm25": 33.83,
       "band": "Satisfactory",
-      "actual": null,
-      "error": null,
+      "actual": 30.4,
+      "error": 3.43,
       "interval": [
         18.91,
         45.91
@@ -2283,7 +2307,8 @@
         "persistence_operational": 66.4,
         "forecast_provenance_live": true
       },
-      "horizon": 3
+      "horizon": 3,
+      "band_hit": true
     },
     {
       "date": "2026-12-08",
@@ -2379,6 +2404,29 @@
     },
     {
       "date": "2026-12-10",
+      "issued": "2026-12-08",
+      "issued_at": "2026-12-08T19:05+05:30",
+      "pm25": 32.89,
+      "band": "Satisfactory",
+      "actual": null,
+      "error": null,
+      "interval": [
+        19.56,
+        44.14
+      ],
+      "range_method": "calibrated",
+      "inputs": {
+        "cams_log": 4.2582,
+        "cams_pm25": 69.68,
+        "obs_age_days": 3.0,
+        "obs_day": "2026-12-07",
+        "persistence_operational": 30.4,
+        "forecast_provenance_live": true
+      },
+      "horizon": 2
+    },
+    {
+      "date": "2026-12-10",
       "issued": "2026-12-07",
       "issued_at": "2026-12-07T17:27+05:30",
       "pm25": 41.03,
@@ -2399,12 +2447,35 @@
         "forecast_provenance_live": true
       },
       "horizon": 3
+    },
+    {
+      "date": "2026-12-11",
+      "issued": "2026-12-08",
+      "issued_at": "2026-12-08T19:05+05:30",
+      "pm25": 18.33,
+      "band": "Good",
+      "actual": null,
+      "error": null,
+      "interval": [
+        10.05,
+        25.24
+      ],
+      "range_method": "calibrated",
+      "inputs": {
+        "cams_log": 3.5788,
+        "cams_pm25": 34.83,
+        "obs_age_days": 4.0,
+        "obs_day": "2026-12-07",
+        "persistence_operational": 30.4,
+        "forecast_provenance_live": true
+      },
+      "horizon": 3
     }
   ],
   "status": {
-    "target": "2026-12-08",
+    "target": "2026-12-09",
     "issued": true,
     "reason": null,
-    "obs_age": 3
+    "obs_age": 2
   }
 }
