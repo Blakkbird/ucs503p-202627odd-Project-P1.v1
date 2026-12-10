@@ -1,7 +1,7 @@
 # Results
 
-Walk-forward backtest over 2025-04-03 to 2026-12-07,
-497 days. The model is refitted from scratch
+Walk-forward backtest over 2025-04-03 to 2026-12-09,
+498 days. The model is refitted from scratch
 before each day and only ever sees days strictly before the one
 it is predicting. Every row uses the station reading from 2 days before the day being forecast, which is the freshest the feed now publishes in time. There is no shuffled train/test split
 anywhere in this project; the rows are a time series and shuffling
@@ -9,11 +9,11 @@ them would let the model read its own future.
 
 | Method | n | MAE | RMSE | Bias | Band correct |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| **Pawan** | 497 | **9.36** | 14.56 | -0.38 | 73% |
-| Persistence (textbook) | 470 | 8.26 | 12.49 | -0.21 | 77% |
-| Persistence (operational) | 497 | 10.63 | 16.32 | -0.27 | 70% |
-| Climatology | 497 | 18.54 | 23.32 | +2.36 | 33% |
-| Raw CAMS | 497 | 41.84 | 49.97 | +39.04 | 14% |
+| **Pawan** | 498 | **9.37** | 14.56 | -0.40 | 74% |
+| Persistence (textbook) | 471 | 8.27 | 12.50 | -0.24 | 77% |
+| Persistence (operational) | 498 | 10.65 | 16.32 | -0.30 | 70% |
+| Climatology | 498 | 18.52 | 23.30 | +2.33 | 34% |
+| Raw CAMS | 498 | 41.78 | 49.92 | +38.98 | 14% |
 
 ## By season
 
@@ -23,15 +23,15 @@ beat; burning season is when a forecast is worth having.
 
 | Season | Days | Pawan MAE | Operational persistence MAE | Skill | Target |
 | --- | ---: | ---: | ---: | ---: | :--- |
-| Calm (Dec to Sep) | 399 | 8.07 | 9.32 | +13.4% | 10%, met |
+| Calm (Dec to Sep) | 400 | 8.09 | 9.34 | +13.5% | 10%, met |
 | Burning (Oct, Nov) | 98 | 14.62 | 15.97 | +8.5% | 20%, not met |
 
-On the **87** days whose CAMS forecast was recorded live rather than read back from an archive, Pawan's MAE is **11.18** against 11.50 for operational persistence, **+2.7%**. No archive has flattered those days, so if this figure and the totals drift apart, this is the one to believe.
+On the **88** days whose CAMS forecast was recorded live rather than read back from an archive, Pawan's MAE is **11.21** against 11.57 for operational persistence, **+3.1%**. No archive has flattered those days, so if this figure and the totals drift apart, this is the one to believe.
 
 ## Skill
 
-- Against operational persistence: **11.9% better** on MAE.
-- Against textbook persistence: **13.4% worse** on MAE.
+- Against operational persistence: **12.0% better** on MAE.
+- Against textbook persistence: **13.3% worse** on MAE.
 
 The two baselines are both persistence, and the difference
 between them is the whole argument.
@@ -58,15 +58,15 @@ compared with each other but not read as physics.
 
 | Feature | Weight |
 | --- | ---: |
-| `obs_recent_log` | +0.197 |
+| `obs_recent_log` | +0.196 |
 | `rh` | -0.172 |
-| `cams_log` | +0.164 |
-| `temp` | -0.116 |
-| `fire_log` | +0.109 |
+| `cams_log` | +0.163 |
+| `temp` | -0.117 |
+| `fire_log` | +0.110 |
 | `wind_speed` | -0.098 |
-| `wind_u` | +0.041 |
-| `burning` | +0.035 |
-| `wind_v` | -0.006 |
+| `wind_u` | +0.042 |
+| `burning` | +0.034 |
+| `wind_v` | -0.005 |
 
 
 ## How old the reading is
@@ -99,18 +99,18 @@ scored days in brackets.
 
 | Model | Kind | MAE | Skill | Calm | Burning | Live MAE | Verdict |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
-| Ridge + smoke terms | linear | 9.17 | +13.0% | +12.8% | +13.6% | 13.42 (16) | Breaks down with 4-day-old readings |
-| Ridge + recent error | linear | 9.20 | +12.8% | +14.3% | +9.1% | 15.82 (13) | Not clearly better in burning season |
-| **Ridge regression (shipped)** | linear | **9.37** | +11.1% | +12.3% | +8.5% | 14.16 (16) | Shipped |
-| Ensemble | ensemble | 9.38 | +11.0% | +12.5% | +7.7% | 12.79 (16) | Benchmark: needs scikit-learn |
-| Random forest | tree | 9.76 | +7.4% | +10.5% | +0.2% | 12.97 (16) | Benchmark: needs scikit-learn |
-| Analog days | analog | 10.11 | +4.1% | +7.7% | -4.3% | 12.65 (16) | Not clearly better in burning season |
-| Gradient boosting | tree | 10.45 | +0.9% | +3.0% | -3.9% | 14.02 (16) | Benchmark: needs scikit-learn |
-| Persistence | baseline | 10.54 | +0.0% | +0.0% | +0.0% | 17.36 (16) | Baseline |
-| Neural network | neural | 10.57 | -0.2% | -0.6% | +0.6% | 11.45 (16) | Benchmark: needs scikit-learn |
-| CAMS rescaled | linear | 14.23 | -35.0% | -26.3% | -55.2% | 27.64 (16) | Not clearly better in burning season |
-| Climatology | baseline | 18.77 | -78.0% | -80.8% | -71.4% | 24.64 (16) | Baseline |
-| Raw CAMS | baseline | 41.88 | -297.2% | -379.9% | -103.5% | 46.22 (16) | Baseline |
+| Ridge + smoke terms | linear | 9.17 | +13.0% | +12.8% | +13.6% | 13.46 (17) | Breaks down with 4-day-old readings |
+| Ridge + recent error | linear | 9.20 | +12.8% | +14.3% | +9.1% | 15.59 (14) | Not clearly better in burning season |
+| **Ridge regression (shipped)** | linear | **9.37** | +11.1% | +12.3% | +8.5% | 14.10 (17) | Shipped |
+| Ensemble | ensemble | 9.38 | +11.0% | +12.5% | +7.7% | 12.97 (17) | Benchmark: needs scikit-learn |
+| Random forest | tree | 9.76 | +7.4% | +10.5% | +0.2% | 13.03 (17) | Benchmark: needs scikit-learn |
+| Analog days | analog | 10.11 | +4.1% | +7.7% | -4.3% | 12.89 (17) | Not clearly better in burning season |
+| Gradient boosting | tree | 10.45 | +0.9% | +3.0% | -3.9% | 14.44 (17) | Benchmark: needs scikit-learn |
+| Persistence | baseline | 10.54 | +0.0% | +0.0% | +0.0% | 17.37 (17) | Baseline |
+| Neural network | neural | 10.57 | -0.2% | -0.6% | +0.6% | 11.60 (17) | Benchmark: needs scikit-learn |
+| CAMS rescaled | linear | 14.23 | -35.0% | -26.3% | -55.2% | 26.03 (17) | Not clearly better in burning season |
+| Climatology | baseline | 18.77 | -78.0% | -80.8% | -71.4% | 23.87 (17) | Baseline |
+| Raw CAMS | baseline | 41.88 | -297.2% | -379.9% | -103.5% | 44.22 (17) | Baseline |
 
 A challenger replaces the shipped model only when it is at least
 3 points of skill better in
@@ -131,13 +131,13 @@ model fitted at that age.
 
 | Days ahead | Reading age | Days | Pawan MAE | Persistence MAE | Skill | Range held |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1 | 2 days | 497 | 9.36 | 10.63 | +11.9% | 377 of 467 |
+| 1 | 2 days | 498 | 9.37 | 10.65 | +12.0% | 377 of 468 |
 | 2 | 3 days | 487 | 9.77 | 11.64 | +16.0% | 369 of 457 |
-| 3 | 4 days | 485 | 10.17 | 12.87 | +21.0% | 372 of 455 |
+| 3 | 4 days | 486 | 10.16 | 12.93 | +21.4% | 373 of 456 |
 
 ## Likely range
 
-The likely range is the middle 80% of the backtest's own errors, taken out of sample and per season, so four days in five should land inside it. Sized only from the days before it, the range held the measured value on **377 of 467** backtest days (81%), and on 72 of 98 in burning season (74%), where the first days of a season have the fewest errors to size from.
+The likely range is the middle 80% of the backtest's own errors, taken out of sample and per season, so four days in five should land inside it. Sized only from the days before it, the range held the measured value on **377 of 468** backtest days (81%), and on 72 of 98 in burning season (74%), where the first days of a season have the fewest errors to size from.
 
 ## Limitations
 
