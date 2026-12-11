@@ -554,65 +554,65 @@
  ],
  "live": {
   "analogs": {
-   "n": 17,
-   "mae": 12.89,
-   "shipped_mae": 14.1
+   "n": 18,
+   "mae": 12.35,
+   "shipped_mae": 13.56
   },
   "cams_rescale": {
-   "n": 17,
-   "mae": 26.03,
-   "shipped_mae": 14.1
+   "n": 18,
+   "mae": 25.86,
+   "shipped_mae": 13.56
   },
   "climatology": {
-   "n": 17,
-   "mae": 23.87,
-   "shipped_mae": 14.1
+   "n": 18,
+   "mae": 23.18,
+   "shipped_mae": 13.56
   },
   "ensemble": {
-   "n": 17,
-   "mae": 12.97,
-   "shipped_mae": 14.1
+   "n": 18,
+   "mae": 12.57,
+   "shipped_mae": 13.56
   },
   "gradient_boosting": {
-   "n": 17,
-   "mae": 14.44,
-   "shipped_mae": 14.1
+   "n": 18,
+   "mae": 14.17,
+   "shipped_mae": 13.56
   },
   "neural_net": {
-   "n": 17,
-   "mae": 11.6,
-   "shipped_mae": 14.1
+   "n": 18,
+   "mae": 11.11,
+   "shipped_mae": 13.56
   },
   "persistence": {
-   "n": 17,
-   "mae": 17.37,
-   "shipped_mae": 14.1
+   "n": 18,
+   "mae": 16.88,
+   "shipped_mae": 13.56
   },
   "random_forest": {
-   "n": 17,
-   "mae": 13.03,
-   "shipped_mae": 14.1
+   "n": 18,
+   "mae": 12.8,
+   "shipped_mae": 13.56
   },
   "raw_cams": {
-   "n": 17,
-   "mae": 44.22,
-   "shipped_mae": 14.1
+   "n": 18,
+   "mae": 43.74,
+   "shipped_mae": 13.56
   },
   "ridge": {
-   "n": 17,
-   "mae": 14.1,
-   "shipped_mae": 14.1
+   "n": 18,
+   "mae": 13.56,
+   "shipped_mae": 13.56
   },
   "ridge_recent": {
-   "n": 14,
-   "mae": 15.59,
-   "shipped_mae": 15.23
+   "n": 15,
+   "mae": 14.87,
+   "shipped_mae": 14.51
   },
   "ridge_smoke": {
-   "n": 17,
-   "mae": 13.46,
-   "shipped_mae": 14.1
+   "n": 18,
+   "mae": 12.97,
+   "shipped_mae": 13.56
   }
  },
- "updated_at": "2026-12-10T22:38:57+05:30"
+ "updated_at": "2026-12-12T00:03:49+05:30"
 }
