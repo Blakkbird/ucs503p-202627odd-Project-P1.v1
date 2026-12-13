@@ -80,16 +80,16 @@ shrinks.
 
 | Reading age | Days | Pawan MAE | Persistence MAE | Skill | Calm | Burning | Weight on the reading |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 2 days | 496 | 9.37 | 10.54 | +11.1% | +12.3% | +8.5% | +0.198 |
-| 3 days | 485 | 9.76 | 11.49 | +15.1% | +14.7% | +15.8% | +0.171 |
-| 4 days | 483 | 10.12 | 12.77 | +20.8% | +21.0% | +20.3% | +0.147 |
-| 5 days | 480 | 10.09 | 13.08 | +22.8% | +23.1% | +22.2% | +0.122 |
-| 6 days | 478 | 10.28 | 13.52 | +24.0% | +23.9% | +24.3% | +0.094 |
-| 7 days | 476 | 10.66 | 14.13 | +24.6% | +26.0% | +21.0% | +0.068 |
+| 2 days | 500 | 9.34 | 10.66 | +12.3% | +14.0% | +8.5% | +0.196 |
+| 3 days | 489 | 9.73 | 11.61 | +16.2% | +16.4% | +15.8% | +0.169 |
+| 4 days | 487 | 10.07 | 12.90 | +21.9% | +22.6% | +20.3% | +0.147 |
+| 5 days | 484 | 10.06 | 13.29 | +24.3% | +25.1% | +22.2% | +0.112 |
+| 6 days | 483 | 10.23 | 13.79 | +25.8% | +26.4% | +24.3% | +0.093 |
+| 7 days | 480 | 10.62 | 14.31 | +25.8% | +27.6% | +21.0% | +0.068 |
 
 ## Model comparison
 
-Every candidate is scored on the same 496 days with
+Every candidate is scored on the same 500 days with
 the same information: the reading the shipped forecast had, and
 training rows only from days already published. Models that could
 ship are refitted daily, as the daily job would run them; the
@@ -99,18 +99,18 @@ scored days in brackets.
 
 | Model | Kind | MAE | Skill | Calm | Burning | Live MAE | Verdict |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
-| Ridge + smoke terms | linear | 9.17 | +13.0% | +12.8% | +13.6% | 12.34 (19) | Breaks down with 4-day-old readings |
-| Ridge + recent error | linear | 9.20 | +12.8% | +14.3% | +9.1% | 13.98 (16) | Not clearly better in burning season |
-| **Ridge regression (shipped)** | linear | **9.37** | +11.1% | +12.3% | +8.5% | 12.90 (19) | Shipped |
-| Ensemble | ensemble | 9.38 | +11.0% | +12.5% | +7.7% | 11.98 (19) | Benchmark: needs scikit-learn |
-| Random forest | tree | 9.76 | +7.4% | +10.5% | +0.2% | 12.23 (19) | Benchmark: needs scikit-learn |
-| Analog days | analog | 10.11 | +4.1% | +7.7% | -4.3% | 11.84 (19) | Not clearly better in burning season |
-| Gradient boosting | tree | 10.45 | +0.9% | +3.0% | -3.9% | 13.55 (19) | Benchmark: needs scikit-learn |
-| Persistence | baseline | 10.54 | +0.0% | +0.0% | +0.0% | 16.99 (19) | Baseline |
-| Neural network | neural | 10.57 | -0.2% | -0.6% | +0.6% | 10.72 (19) | Benchmark: needs scikit-learn |
-| CAMS rescaled | linear | 14.23 | -35.0% | -26.3% | -55.2% | 24.83 (19) | Not clearly better in burning season |
-| Climatology | baseline | 18.77 | -78.0% | -80.8% | -71.4% | 22.36 (19) | Baseline |
-| Raw CAMS | baseline | 41.88 | -297.2% | -379.9% | -103.5% | 42.24 (19) | Baseline |
+| Ridge + smoke terms | linear | 9.14 | +14.2% | +14.5% | +13.6% | 12.34 (19) | Breaks down with 4-day-old readings |
+| Ridge + recent error | linear | 9.18 | +13.9% | +15.9% | +9.1% | 13.98 (16) | Not clearly better in burning season |
+| **Ridge regression (shipped)** | linear | **9.34** | +12.3% | +14.0% | +8.5% | 12.90 (19) | Shipped |
+| Ensemble | ensemble | 9.37 | +12.1% | +14.0% | +7.7% | 11.98 (19) | Benchmark: needs scikit-learn |
+| Random forest | tree | 9.76 | +8.5% | +11.9% | +0.2% | 12.23 (19) | Benchmark: needs scikit-learn |
+| Analog days | analog | 10.10 | +5.2% | +9.2% | -4.3% | 11.84 (19) | Not clearly better in burning season |
+| Gradient boosting | tree | 10.46 | +1.9% | +4.3% | -3.9% | 13.55 (19) | Benchmark: needs scikit-learn |
+| Neural network | neural | 10.53 | +1.2% | +1.4% | +0.7% | 10.72 (19) | Benchmark: needs scikit-learn |
+| Persistence | baseline | 10.66 | +0.0% | +0.0% | +0.0% | 16.99 (19) | Baseline |
+| CAMS rescaled | linear | 14.20 | -33.2% | -24.1% | -55.2% | 24.83 (19) | Not clearly better in burning season |
+| Climatology | baseline | 18.69 | -75.3% | -77.0% | -71.4% | 22.36 (19) | Baseline |
+| Raw CAMS | baseline | 41.72 | -291.3% | -369.4% | -103.5% | 42.24 (19) | Baseline |
 
 A challenger replaces the shipped model only when it is at least
 3 points of skill better in
