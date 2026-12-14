@@ -1,8 +1,8 @@
 {
-  "generated_for": "2026-12-11",
+  "generated_for": "2026-12-13",
   "window": {
     "first": "2025-04-03",
-    "last": "2026-12-11"
+    "last": "2026-12-13"
   },
   "features": [
     "cams_log",
@@ -21,42 +21,42 @@
   "min_obs_hours": 16,
   "overall": {
     "model": {
-      "n": 500,
-      "mae": 9.344,
-      "rmse": 14.534,
-      "bias": -0.393,
-      "band_hit_rate": 0.736,
+      "n": 501,
+      "mae": 9.329,
+      "rmse": 14.52,
+      "bias": -0.396,
+      "band_hit_rate": 0.737,
       "r": 0.781
     },
     "persistence": {
-      "n": 473,
-      "mae": 8.293,
-      "rmse": 12.516,
-      "bias": -0.198,
+      "n": 474,
+      "mae": 8.291,
+      "rmse": 12.507,
+      "bias": -0.214,
       "band_hit_rate": 0.772,
-      "r": 0.856
+      "r": 0.855
     },
     "persistence_operational": {
-      "n": 500,
-      "mae": 10.66,
-      "rmse": 16.315,
+      "n": 501,
+      "mae": 10.64,
+      "rmse": 16.299,
       "bias": -0.244,
-      "band_hit_rate": 0.7,
+      "band_hit_rate": 0.701,
       "r": 0.745
     },
     "climatology": {
-      "n": 500,
-      "mae": 18.486,
-      "rmse": 23.263,
-      "bias": 2.357,
-      "band_hit_rate": 0.334,
+      "n": 501,
+      "mae": 18.463,
+      "rmse": 23.242,
+      "bias": 2.365,
+      "band_hit_rate": 0.333,
       "r": 0.101
     },
     "raw_cams": {
-      "n": 500,
-      "mae": 41.715,
-      "rmse": 49.848,
-      "bias": 38.928,
+      "n": 501,
+      "mae": 41.705,
+      "rmse": 49.825,
+      "bias": 38.923,
       "band_hit_rate": 0.138,
       "r": 0.435
     }
@@ -64,42 +64,42 @@
   "by_season": {
     "calm": {
       "model": {
-        "n": 402,
-        "mae": 8.058,
-        "rmse": 12.091,
-        "bias": 1.055,
-        "band_hit_rate": 0.766,
+        "n": 403,
+        "mae": 8.043,
+        "rmse": 12.077,
+        "bias": 1.047,
+        "band_hit_rate": 0.767,
         "r": 0.769
       },
       "persistence": {
-        "n": 382,
+        "n": 383,
         "mae": 7.322,
-        "rmse": 10.854,
-        "bias": 0.057,
-        "band_hit_rate": 0.793,
+        "rmse": 10.847,
+        "bias": 0.037,
+        "band_hit_rate": 0.794,
         "r": 0.832
       },
       "persistence_operational": {
-        "n": 402,
-        "mae": 9.365,
-        "rmse": 13.722,
-        "bias": 0.258,
-        "band_hit_rate": 0.726,
+        "n": 403,
+        "mae": 9.344,
+        "rmse": 13.705,
+        "bias": 0.255,
+        "band_hit_rate": 0.727,
         "r": 0.733
       },
       "climatology": {
-        "n": 402,
-        "mae": 16.295,
-        "rmse": 19.383,
-        "bias": 8.226,
-        "band_hit_rate": 0.336,
+        "n": 403,
+        "mae": 16.271,
+        "rmse": 19.362,
+        "bias": 8.222,
+        "band_hit_rate": 0.335,
         "r": 0.421
       },
       "raw_cams": {
-        "n": 402,
-        "mae": 43.961,
-        "rmse": 52.067,
-        "bias": 42.391,
+        "n": 403,
+        "mae": 43.943,
+        "rmse": 52.034,
+        "bias": 42.377,
         "band_hit_rate": 0.112,
         "r": 0.499
       }
@@ -150,44 +150,44 @@
   "by_provenance": {
     "live": {
       "model": {
-        "n": 90,
-        "mae": 11.019,
-        "rmse": 17.127,
-        "bias": -2.986,
-        "band_hit_rate": 0.7,
-        "r": 0.817
+        "n": 91,
+        "mae": 10.92,
+        "rmse": 17.034,
+        "bias": -2.975,
+        "band_hit_rate": 0.703,
+        "r": 0.818
       },
       "persistence": {
-        "n": 83,
-        "mae": 8.85,
-        "rmse": 13.967,
-        "bias": -0.814,
-        "band_hit_rate": 0.771,
+        "n": 84,
+        "mae": 8.834,
+        "rmse": 13.908,
+        "bias": -0.894,
+        "band_hit_rate": 0.774,
         "r": 0.881
       },
       "persistence_operational": {
-        "n": 90,
-        "mae": 11.618,
-        "rmse": 17.944,
-        "bias": -1.234,
-        "band_hit_rate": 0.656,
+        "n": 91,
+        "mae": 11.498,
+        "rmse": 17.845,
+        "bias": -1.229,
+        "band_hit_rate": 0.659,
         "r": 0.793
       },
       "climatology": {
-        "n": 90,
-        "mae": 22.552,
-        "rmse": 28.344,
-        "bias": -4.018,
-        "band_hit_rate": 0.211,
-        "r": 0.182
+        "n": 91,
+        "mae": 22.376,
+        "rmse": 28.196,
+        "bias": -3.902,
+        "band_hit_rate": 0.209,
+        "r": 0.172
       },
       "raw_cams": {
-        "n": 90,
-        "mae": 39.552,
-        "rmse": 45.313,
-        "bias": 35.416,
-        "band_hit_rate": 0.111,
-        "r": 0.509
+        "n": 91,
+        "mae": 39.519,
+        "rmse": 45.226,
+        "bias": 35.429,
+        "band_hit_rate": 0.11,
+        "r": 0.51
       }
     },
     "backfilled": {
@@ -234,10 +234,10 @@
     }
   },
   "skill": {
-    "operational": 0.1235,
-    "textbook": -0.1267
+    "operational": 0.1232,
+    "textbook": -0.1252
   },
-  "skill_vs_persistence": -0.1267,
+  "skill_vs_persistence": -0.1252,
   "counts": {
     "burning_live": 43,
     "burning_backfilled": 55
@@ -246,29 +246,29 @@
     "1": {
       "horizon": 1,
       "age": 2,
-      "days": 500,
+      "days": 501,
       "model": {
-        "n": 500,
-        "mae": 9.344,
-        "rmse": 14.534,
-        "bias": -0.393,
-        "band_hit_rate": 0.736,
+        "n": 501,
+        "mae": 9.329,
+        "rmse": 14.52,
+        "bias": -0.396,
+        "band_hit_rate": 0.737,
         "r": 0.781
       },
       "persistence": {
-        "n": 500,
-        "mae": 10.66,
-        "rmse": 16.315,
+        "n": 501,
+        "mae": 10.64,
+        "rmse": 16.299,
         "bias": -0.244,
-        "band_hit_rate": 0.7,
+        "band_hit_rate": 0.701,
         "r": 0.745
       },
-      "skill": 0.1235,
+      "skill": 0.1232,
       "calibration": {
         "calm": {
-          "low": -0.4412,
-          "high": 0.2806,
-          "errors": 402
+          "low": -0.4408,
+          "high": 0.2805,
+          "errors": 403
         },
         "burning": {
           "low": -0.3866,
@@ -278,9 +278,9 @@
       },
       "coverage": {
         "calm": {
-          "held": 307,
-          "days": 372,
-          "rate": 0.825
+          "held": 308,
+          "days": 373,
+          "rate": 0.826
         },
         "burning": {
           "held": 72,
@@ -288,38 +288,38 @@
           "rate": 0.735
         },
         "overall": {
-          "held": 379,
-          "days": 470,
-          "rate": 0.806
+          "held": 380,
+          "days": 471,
+          "rate": 0.807
         }
       }
     },
     "2": {
       "horizon": 2,
       "age": 3,
-      "days": 489,
+      "days": 490,
       "model": {
-        "n": 489,
-        "mae": 9.749,
-        "rmse": 15.229,
-        "bias": -0.314,
+        "n": 490,
+        "mae": 9.736,
+        "rmse": 15.214,
+        "bias": -0.319,
         "band_hit_rate": 0.712,
         "r": 0.751
       },
       "persistence": {
-        "n": 489,
-        "mae": 11.612,
-        "rmse": 18.042,
-        "bias": 0.048,
-        "band_hit_rate": 0.695,
+        "n": 490,
+        "mae": 11.598,
+        "rmse": 18.025,
+        "bias": 0.039,
+        "band_hit_rate": 0.696,
         "r": 0.692
       },
-      "skill": 0.1604,
+      "skill": 0.1605,
       "calibration": {
         "calm": {
-          "low": -0.4995,
-          "high": 0.284,
-          "errors": 394
+          "low": -0.4994,
+          "high": 0.283,
+          "errors": 395
         },
         "burning": {
           "low": -0.392,
@@ -329,9 +329,9 @@
       },
       "coverage": {
         "calm": {
-          "held": 303,
-          "days": 364,
-          "rate": 0.832
+          "held": 304,
+          "days": 365,
+          "rate": 0.833
         },
         "burning": {
           "held": 68,
@@ -339,38 +339,38 @@
           "rate": 0.716
         },
         "overall": {
-          "held": 371,
-          "days": 459,
-          "rate": 0.808
+          "held": 372,
+          "days": 460,
+          "rate": 0.809
         }
       }
     },
     "3": {
       "horizon": 3,
       "age": 4,
-      "days": 487,
+      "days": 488,
       "model": {
-        "n": 487,
-        "mae": 10.154,
-        "rmse": 15.514,
-        "bias": -0.269,
-        "band_hit_rate": 0.71,
+        "n": 488,
+        "mae": 10.139,
+        "rmse": 15.498,
+        "bias": -0.262,
+        "band_hit_rate": 0.709,
         "r": 0.741
       },
       "persistence": {
-        "n": 487,
-        "mae": 12.902,
-        "rmse": 19.086,
-        "bias": 0.246,
-        "band_hit_rate": 0.659,
-        "r": 0.66
+        "n": 488,
+        "mae": 12.914,
+        "rmse": 19.084,
+        "bias": 0.283,
+        "band_hit_rate": 0.658,
+        "r": 0.659
       },
-      "skill": 0.213,
+      "skill": 0.2149,
       "calibration": {
         "calm": {
-          "low": -0.5586,
-          "high": 0.3028,
-          "errors": 394
+          "low": -0.5583,
+          "high": 0.3018,
+          "errors": 395
         },
         "burning": {
           "low": -0.393,
@@ -380,9 +380,9 @@
       },
       "coverage": {
         "calm": {
-          "held": 307,
-          "days": 364,
-          "rate": 0.843
+          "held": 308,
+          "days": 365,
+          "rate": 0.844
         },
         "burning": {
           "held": 67,
@@ -390,9 +390,9 @@
           "rate": 0.72
         },
         "overall": {
-          "held": 374,
-          "days": 457,
-          "rate": 0.818
+          "held": 375,
+          "days": 458,
+          "rate": 0.819
         }
       }
     }
