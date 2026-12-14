@@ -1403,8 +1403,8 @@
 
 
 <h1 id="results">Results<a class="headerlink" href="#results" title="Permanent link">&para;</a></h1>
-<p>Walk-forward backtest over 2025-04-03 to 2026-12-11,
-500 days. The model is refitted from scratch
+<p>Walk-forward backtest over 2025-04-03 to 2026-12-13,
+501 days. The model is refitted from scratch
 before each day and only ever sees days strictly before the one
 it is predicting. Every row uses the station reading from 2 days before the day being forecast, which is the freshest the feed now publishes in time. There is no shuffled train/test split
 anywhere in this project; the rows are a time series and shuffling
@@ -1423,42 +1423,42 @@ them would let the model read its own future.</p>
 <tbody>
 <tr>
 <td><strong>Pawan</strong></td>
-<td style="text-align: right;">500</td>
-<td style="text-align: right;"><strong>9.34</strong></td>
-<td style="text-align: right;">14.53</td>
-<td style="text-align: right;">-0.39</td>
+<td style="text-align: right;">501</td>
+<td style="text-align: right;"><strong>9.33</strong></td>
+<td style="text-align: right;">14.52</td>
+<td style="text-align: right;">-0.40</td>
 <td style="text-align: right;">74%</td>
 </tr>
 <tr>
 <td>Persistence (textbook)</td>
-<td style="text-align: right;">473</td>
+<td style="text-align: right;">474</td>
 <td style="text-align: right;">8.29</td>
-<td style="text-align: right;">12.52</td>
-<td style="text-align: right;">-0.20</td>
+<td style="text-align: right;">12.51</td>
+<td style="text-align: right;">-0.21</td>
 <td style="text-align: right;">77%</td>
 </tr>
 <tr>
 <td>Persistence (operational)</td>
-<td style="text-align: right;">500</td>
-<td style="text-align: right;">10.66</td>
-<td style="text-align: right;">16.32</td>
+<td style="text-align: right;">501</td>
+<td style="text-align: right;">10.64</td>
+<td style="text-align: right;">16.30</td>
 <td style="text-align: right;">-0.24</td>
 <td style="text-align: right;">70%</td>
 </tr>
 <tr>
 <td>Climatology</td>
-<td style="text-align: right;">500</td>
-<td style="text-align: right;">18.49</td>
-<td style="text-align: right;">23.26</td>
-<td style="text-align: right;">+2.36</td>
+<td style="text-align: right;">501</td>
+<td style="text-align: right;">18.46</td>
+<td style="text-align: right;">23.24</td>
+<td style="text-align: right;">+2.37</td>
 <td style="text-align: right;">33%</td>
 </tr>
 <tr>
 <td>Raw CAMS</td>
-<td style="text-align: right;">500</td>
-<td style="text-align: right;">41.72</td>
-<td style="text-align: right;">49.85</td>
-<td style="text-align: right;">+38.93</td>
+<td style="text-align: right;">501</td>
+<td style="text-align: right;">41.70</td>
+<td style="text-align: right;">49.83</td>
+<td style="text-align: right;">+38.92</td>
 <td style="text-align: right;">14%</td>
 </tr>
 </tbody>
@@ -1481,10 +1481,10 @@ beat; burning season is when a forecast is worth having.</p>
 <tbody>
 <tr>
 <td>Calm (Dec to Sep)</td>
-<td style="text-align: right;">402</td>
-<td style="text-align: right;">8.06</td>
-<td style="text-align: right;">9.37</td>
-<td style="text-align: right;">+14.0%</td>
+<td style="text-align: right;">403</td>
+<td style="text-align: right;">8.04</td>
+<td style="text-align: right;">9.34</td>
+<td style="text-align: right;">+13.9%</td>
 <td style="text-align: left;">10%, met</td>
 </tr>
 <tr>
@@ -1497,11 +1497,11 @@ beat; burning season is when a forecast is worth having.</p>
 </tr>
 </tbody>
 </table>
-<p>On the <strong>90</strong> days whose CAMS forecast was recorded live rather than read back from an archive, Pawan's MAE is <strong>11.02</strong> against 11.62 for operational persistence, <strong>+5.2%</strong>. No archive has flattered those days, so if this figure and the totals drift apart, this is the one to believe.</p>
+<p>On the <strong>91</strong> days whose CAMS forecast was recorded live rather than read back from an archive, Pawan's MAE is <strong>10.92</strong> against 11.50 for operational persistence, <strong>+5.0%</strong>. No archive has flattered those days, so if this figure and the totals drift apart, this is the one to believe.</p>
 <h2 id="skill">Skill<a class="headerlink" href="#skill" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Against operational persistence: <strong>12.3% better</strong> on MAE.</li>
-<li>Against textbook persistence: <strong>12.7% worse</strong> on MAE.</li>
+<li>Against textbook persistence: <strong>12.5% worse</strong> on MAE.</li>
 </ul>
 <p>The two baselines are both persistence, and the difference
 between them is the whole argument.</p>
@@ -1679,7 +1679,7 @@ scored days in brackets.</p>
 <td style="text-align: right;">+14.2%</td>
 <td style="text-align: right;">+14.5%</td>
 <td style="text-align: right;">+13.6%</td>
-<td style="text-align: right;">12.34 (19)</td>
+<td style="text-align: right;">11.94 (20)</td>
 <td>Breaks down with 4-day-old readings</td>
 </tr>
 <tr>
@@ -1689,7 +1689,7 @@ scored days in brackets.</p>
 <td style="text-align: right;">+13.9%</td>
 <td style="text-align: right;">+15.9%</td>
 <td style="text-align: right;">+9.1%</td>
-<td style="text-align: right;">13.98 (16)</td>
+<td style="text-align: right;">13.35 (17)</td>
 <td>Not clearly better in burning season</td>
 </tr>
 <tr>
@@ -1699,7 +1699,7 @@ scored days in brackets.</p>
 <td style="text-align: right;">+12.3%</td>
 <td style="text-align: right;">+14.0%</td>
 <td style="text-align: right;">+8.5%</td>
-<td style="text-align: right;">12.90 (19)</td>
+<td style="text-align: right;">12.44 (20)</td>
 <td>Shipped</td>
 </tr>
 <tr>
@@ -1709,7 +1709,7 @@ scored days in brackets.</p>
 <td style="text-align: right;">+12.1%</td>
 <td style="text-align: right;">+14.0%</td>
 <td style="text-align: right;">+7.7%</td>
-<td style="text-align: right;">11.98 (19)</td>
+<td style="text-align: right;">11.67 (20)</td>
 <td>Benchmark: needs scikit-learn</td>
 </tr>
 <tr>
@@ -1719,7 +1719,7 @@ scored days in brackets.</p>
 <td style="text-align: right;">+8.5%</td>
 <td style="text-align: right;">+11.9%</td>
 <td style="text-align: right;">+0.2%</td>
-<td style="text-align: right;">12.23 (19)</td>
+<td style="text-align: right;">11.87 (20)</td>
 <td>Benchmark: needs scikit-learn</td>
 </tr>
 <tr>
@@ -1729,7 +1729,7 @@ scored days in brackets.</p>
 <td style="text-align: right;">+5.2%</td>
 <td style="text-align: right;">+9.2%</td>
 <td style="text-align: right;">-4.3%</td>
-<td style="text-align: right;">11.84 (19)</td>
+<td style="text-align: right;">11.34 (20)</td>
 <td>Not clearly better in burning season</td>
 </tr>
 <tr>
@@ -1739,7 +1739,7 @@ scored days in brackets.</p>
 <td style="text-align: right;">+1.9%</td>
 <td style="text-align: right;">+4.3%</td>
 <td style="text-align: right;">-3.9%</td>
-<td style="text-align: right;">13.55 (19)</td>
+<td style="text-align: right;">13.39 (20)</td>
 <td>Benchmark: needs scikit-learn</td>
 </tr>
 <tr>
@@ -1749,7 +1749,7 @@ scored days in brackets.</p>
 <td style="text-align: right;">+1.2%</td>
 <td style="text-align: right;">+1.4%</td>
 <td style="text-align: right;">+0.7%</td>
-<td style="text-align: right;">10.72 (19)</td>
+<td style="text-align: right;">10.54 (20)</td>
 <td>Benchmark: needs scikit-learn</td>
 </tr>
 <tr>
@@ -1759,7 +1759,7 @@ scored days in brackets.</p>
 <td style="text-align: right;">+0.0%</td>
 <td style="text-align: right;">+0.0%</td>
 <td style="text-align: right;">+0.0%</td>
-<td style="text-align: right;">16.99 (19)</td>
+<td style="text-align: right;">16.38 (20)</td>
 <td>Baseline</td>
 </tr>
 <tr>
@@ -1769,7 +1769,7 @@ scored days in brackets.</p>
 <td style="text-align: right;">-33.2%</td>
 <td style="text-align: right;">-24.1%</td>
 <td style="text-align: right;">-55.2%</td>
-<td style="text-align: right;">24.83 (19)</td>
+<td style="text-align: right;">24.69 (20)</td>
 <td>Not clearly better in burning season</td>
 </tr>
 <tr>
@@ -1779,7 +1779,7 @@ scored days in brackets.</p>
 <td style="text-align: right;">-75.3%</td>
 <td style="text-align: right;">-77.0%</td>
 <td style="text-align: right;">-71.4%</td>
-<td style="text-align: right;">22.36 (19)</td>
+<td style="text-align: right;">21.57 (20)</td>
 <td>Baseline</td>
 </tr>
 <tr>
@@ -1789,7 +1789,7 @@ scored days in brackets.</p>
 <td style="text-align: right;">-291.3%</td>
 <td style="text-align: right;">-369.4%</td>
 <td style="text-align: right;">-103.5%</td>
-<td style="text-align: right;">42.24 (19)</td>
+<td style="text-align: right;">41.96 (20)</td>
 <td>Baseline</td>
 </tr>
 </tbody>
@@ -1824,34 +1824,34 @@ model fitted at that age.</p>
 <tr>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">2 days</td>
-<td style="text-align: right;">500</td>
-<td style="text-align: right;">9.34</td>
-<td style="text-align: right;">10.66</td>
+<td style="text-align: right;">501</td>
+<td style="text-align: right;">9.33</td>
+<td style="text-align: right;">10.64</td>
 <td style="text-align: right;">+12.3%</td>
-<td style="text-align: right;">379 of 470</td>
+<td style="text-align: right;">380 of 471</td>
 </tr>
 <tr>
 <td style="text-align: right;">2</td>
 <td style="text-align: right;">3 days</td>
-<td style="text-align: right;">489</td>
-<td style="text-align: right;">9.75</td>
-<td style="text-align: right;">11.61</td>
-<td style="text-align: right;">+16.0%</td>
-<td style="text-align: right;">371 of 459</td>
+<td style="text-align: right;">490</td>
+<td style="text-align: right;">9.74</td>
+<td style="text-align: right;">11.60</td>
+<td style="text-align: right;">+16.1%</td>
+<td style="text-align: right;">372 of 460</td>
 </tr>
 <tr>
 <td style="text-align: right;">3</td>
 <td style="text-align: right;">4 days</td>
-<td style="text-align: right;">487</td>
-<td style="text-align: right;">10.15</td>
-<td style="text-align: right;">12.90</td>
-<td style="text-align: right;">+21.3%</td>
-<td style="text-align: right;">374 of 457</td>
+<td style="text-align: right;">488</td>
+<td style="text-align: right;">10.14</td>
+<td style="text-align: right;">12.91</td>
+<td style="text-align: right;">+21.5%</td>
+<td style="text-align: right;">375 of 458</td>
 </tr>
 </tbody>
 </table>
 <h2 id="likely-range">Likely range<a class="headerlink" href="#likely-range" title="Permanent link">&para;</a></h2>
-<p>The likely range is the middle 80% of the backtest's own errors, taken out of sample and per season, so four days in five should land inside it. Sized only from the days before it, the range held the measured value on <strong>379 of 470</strong> backtest days (81%), and on 72 of 98 in burning season (74%), where the first days of a season have the fewest errors to size from.</p>
+<p>The likely range is the middle 80% of the backtest's own errors, taken out of sample and per season, so four days in five should land inside it. Sized only from the days before it, the range held the measured value on <strong>380 of 471</strong> backtest days (81%), and on 72 of 98 in burning season (74%), where the first days of a season have the fewest errors to size from.</p>
 <h2 id="limitations">Limitations<a class="headerlink" href="#limitations" title="Permanent link">&para;</a></h2>
 <p>What the figures above do not show.</p>
 <ul>
@@ -1883,7 +1883,7 @@ model fitted at that age.</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 13, 2026 16:34:18 UTC">December 13, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 14, 2026 17:53:23 UTC">December 14, 2026</span>
   </span>
 
     
