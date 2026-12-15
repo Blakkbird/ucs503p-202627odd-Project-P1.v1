@@ -4,16 +4,16 @@
 the full history and a panel to try different inputs.
 
 <div class="pawan-card" style="border-left-color:#9dc63d">
-  <div class="pawan-when">Tuesday 15 December</div>
-  <div class="pawan-value">34<span class="pawan-unit">&micro;g/m&sup3;</span></div>
+  <div class="pawan-when">Thursday 17 December</div>
+  <div class="pawan-value">39<span class="pawan-unit">&micro;g/m&sup3;</span></div>
   <div class="pawan-band-name" style="color:#9dc63d">Satisfactory</div>
-  <div class="pawan-note">likely range 22 to 46 &middot; issued 2026-12-14</div>
+  <div class="pawan-note">likely range 23 to 52 &middot; issued 2026-12-16</div>
 </div>
 
 **After that.** Further from the station's newest reading, so less certain:
 
-- **Wednesday 16 December**: 51 &micro;g/m&sup3;, Satisfactory, likely 30 to 67
-- **Thursday 17 December**: 45 &micro;g/m&sup3;, Satisfactory, likely 25 to 61
+- **Friday 18 December**: 32 &micro;g/m&sup3;, Satisfactory, likely 18 to 42
+- **Saturday 19 December**: 36 &micro;g/m&sup3;, Satisfactory, likely 21 to 49
 
 
 <svg viewBox="0 0 760 260" class="pawan-chart" role="img" aria-label="Observed and forecast PM2.5">
@@ -23,50 +23,50 @@ the full history and a panel to try different inputs.
 <text x="28" y="117.5" class="pawan-axis" text-anchor="end">100</text>
 <line x1="34" y1="57.3" x2="726" y2="57.3" class="pawan-grid"/>
 <text x="28" y="61.3" class="pawan-axis" text-anchor="end">150</text>
-<polygon points="34.0,163.5 64.1,144.8 79.1,156.7 94.2,161.8 109.2,131.2 139.3,127.2 154.3,125.8 169.4,139.8 184.4,133.7 199.5,115.5 214.5,126.1 229.6,112.3 244.6,116.7 259.7,144.2 274.7,150.9 289.7,123.4 334.9,107.1 365.0,101.4 395.0,135.4 410.1,133.1 425.1,100.2 440.2,79.2 455.2,59.0 470.3,79.7 485.3,80.2 500.3,101.4 515.4,147.5 545.5,136.8 560.5,137.4 575.6,157.0 590.6,164.4 605.7,170.1 620.7,158.8 635.7,174.0 650.8,182.3 665.8,184.4 695.9,187.6 711.0,184.6 726.0,174.4 726.0,201.5 711.0,206.5 695.9,208.7 665.8,206.4 650.8,205.4 635.7,201.3 620.7,195.4 605.7,199.4 590.6,196.6 575.6,193.1 560.5,183.6 545.5,186.7 515.4,188.5 500.3,177.7 485.3,169.8 470.3,170.0 455.2,162.5 440.2,170.6 425.1,179.0 410.1,191.7 395.0,192.6 365.0,180.0 334.9,182.3 289.7,187.7 274.7,194.3 259.7,191.5 244.6,179.6 229.6,177.7 214.5,183.6 199.5,178.9 184.4,186.6 169.4,189.3 154.3,183.2 139.3,183.8 109.2,185.5 94.2,198.7 79.1,196.4 64.1,191.1 34.0,199.0" class="pawan-band"/>
-<polyline points="34.0,213.2 49.0,136.8 64.1,106.8 79.1,117.4 94.2,87.7 109.2,142.1 139.3,122.8 154.3,132.2 169.4,97.8 184.4,106.8 199.5,120.1 214.5,142.9 229.6,106.8 244.6,158.4 259.7,148.6 274.7,132.8 289.7,170.8 334.9,167.9 365.0,172.1 395.0,161.2 410.1,156.3 425.1,136.6 440.2,161.4 455.2,144.1 470.3,152.8 485.3,168.5 500.3,160.9 515.4,150.0 545.5,151.3 560.5,143.7 575.6,129.6 590.6,197.0 605.7,191.8 620.7,188.5 635.7,172.1 650.8,198.1 665.8,193.6 695.9,192.8" class="pawan-observed"/>
-<polyline points="34.0,184.8 64.1,172.7 79.1,180.6 94.2,184.0 109.2,163.9 139.3,161.3 154.3,160.4 169.4,169.7 184.4,165.6 199.5,153.8 214.5,160.8 229.6,151.8 244.6,154.7 259.7,172.8 274.7,177.1 289.7,166.9 334.9,158.8 365.0,155.4 395.0,174.6 410.1,173.3 425.1,154.3 440.2,142.1 455.2,130.2 470.3,142.0 485.3,142.1 500.3,154.2 515.4,166.9 545.5,159.2 560.5,159.3 575.6,174.1 590.6,179.7 605.7,184.0 620.7,174.9 635.7,187.0 650.8,193.2 665.8,194.9 695.9,196.9 711.0,195.0 726.0,187.3" class="pawan-forecast"/>
-<circle cx="34.0" cy="184.8" r="3" class="pawan-dot"/>
-<circle cx="64.1" cy="172.7" r="3" class="pawan-dot"/>
-<circle cx="79.1" cy="180.6" r="3" class="pawan-dot"/>
-<circle cx="94.2" cy="184.0" r="3" class="pawan-dot"/>
-<circle cx="109.2" cy="163.9" r="3" class="pawan-dot"/>
-<circle cx="139.3" cy="161.3" r="3" class="pawan-dot"/>
-<circle cx="154.3" cy="160.4" r="3" class="pawan-dot"/>
-<circle cx="169.4" cy="169.7" r="3" class="pawan-dot"/>
-<circle cx="184.4" cy="165.6" r="3" class="pawan-dot"/>
-<circle cx="199.5" cy="153.8" r="3" class="pawan-dot"/>
-<circle cx="214.5" cy="160.8" r="3" class="pawan-dot"/>
-<circle cx="229.6" cy="151.8" r="3" class="pawan-dot"/>
-<circle cx="244.6" cy="154.7" r="3" class="pawan-dot"/>
-<circle cx="259.7" cy="172.8" r="3" class="pawan-dot"/>
-<circle cx="274.7" cy="177.1" r="3" class="pawan-dot"/>
-<circle cx="289.7" cy="166.9" r="3" class="pawan-dot"/>
-<circle cx="334.9" cy="158.8" r="3" class="pawan-dot"/>
-<circle cx="365.0" cy="155.4" r="3" class="pawan-dot"/>
-<circle cx="395.0" cy="174.6" r="3" class="pawan-dot"/>
-<circle cx="410.1" cy="173.3" r="3" class="pawan-dot"/>
-<circle cx="425.1" cy="154.3" r="3" class="pawan-dot"/>
-<circle cx="440.2" cy="142.1" r="3" class="pawan-dot"/>
-<circle cx="455.2" cy="130.2" r="3" class="pawan-dot"/>
-<circle cx="470.3" cy="142.0" r="3" class="pawan-dot"/>
-<circle cx="485.3" cy="142.1" r="3" class="pawan-dot"/>
-<circle cx="500.3" cy="154.2" r="3" class="pawan-dot"/>
-<circle cx="515.4" cy="166.9" r="3" class="pawan-dot"/>
-<circle cx="545.5" cy="159.2" r="3" class="pawan-dot"/>
-<circle cx="560.5" cy="159.3" r="3" class="pawan-dot"/>
-<circle cx="575.6" cy="174.1" r="3" class="pawan-dot"/>
-<circle cx="590.6" cy="179.7" r="3" class="pawan-dot"/>
-<circle cx="605.7" cy="184.0" r="3" class="pawan-dot"/>
-<circle cx="620.7" cy="174.9" r="3" class="pawan-dot"/>
-<circle cx="635.7" cy="187.0" r="3" class="pawan-dot"/>
-<circle cx="650.8" cy="193.2" r="3" class="pawan-dot"/>
-<circle cx="665.8" cy="194.9" r="3" class="pawan-dot"/>
-<circle cx="695.9" cy="196.9" r="3" class="pawan-dot"/>
-<circle cx="711.0" cy="195.0" r="3" class="pawan-dot"/>
-<circle cx="726.0" cy="187.3" r="3" class="pawan-dot"/>
-<text x="34.0" y="252" class="pawan-axis" text-anchor="middle">30 Oct</text>
-<text x="726.0" y="252" class="pawan-axis" text-anchor="middle">15 Dec</text>
+<polygon points="34.0,144.8 49.0,156.7 64.1,161.8 79.1,131.2 109.2,127.2 124.3,125.8 139.3,139.8 154.3,133.7 169.4,115.5 184.4,126.1 199.5,112.3 214.5,116.7 229.6,144.2 244.6,150.9 259.7,123.4 304.8,107.1 334.9,101.4 365.0,135.4 380.0,133.1 395.0,100.2 410.1,79.2 425.1,59.0 440.2,79.7 455.2,80.2 470.3,101.4 485.3,147.5 515.4,136.8 530.4,137.4 545.5,157.0 560.5,164.4 575.6,170.1 590.6,158.8 605.7,174.0 620.7,182.3 635.7,184.4 665.8,187.6 680.9,184.6 695.9,174.4 726.0,167.5 726.0,200.1 695.9,201.5 680.9,206.5 665.8,208.7 635.7,206.4 620.7,205.4 605.7,201.3 590.6,195.4 575.6,199.4 560.5,196.6 545.5,193.1 530.4,183.6 515.4,186.7 485.3,188.5 470.3,177.7 455.2,169.8 440.2,170.0 425.1,162.5 410.1,170.6 395.0,179.0 380.0,191.7 365.0,192.6 334.9,180.0 304.8,182.3 259.7,187.7 244.6,194.3 229.6,191.5 214.5,179.6 199.5,177.7 184.4,183.6 169.4,178.9 154.3,186.6 139.3,189.3 124.3,183.2 109.2,183.8 79.1,185.5 64.1,198.7 49.0,196.4 34.0,191.1" class="pawan-band"/>
+<polyline points="34.0,106.8 49.0,117.4 64.1,87.7 79.1,142.1 109.2,122.8 124.3,132.2 139.3,97.8 154.3,106.8 169.4,120.1 184.4,142.9 199.5,106.8 214.5,158.4 229.6,148.6 244.6,132.8 259.7,170.8 304.8,167.9 334.9,172.1 365.0,161.2 380.0,156.3 395.0,136.6 410.1,161.4 425.1,144.1 440.2,152.8 455.2,168.5 470.3,160.9 485.3,150.0 515.4,151.3 530.4,143.7 545.5,129.6 560.5,197.0 575.6,191.8 590.6,188.5 605.7,172.1 620.7,198.1 635.7,193.6 665.8,192.8 680.9,201.6" class="pawan-observed"/>
+<polyline points="34.0,172.7 49.0,180.6 64.1,184.0 79.1,163.9 109.2,161.3 124.3,160.4 139.3,169.7 154.3,165.6 169.4,153.8 184.4,160.8 199.5,151.8 214.5,154.7 229.6,172.8 244.6,177.1 259.7,166.9 304.8,158.8 334.9,155.4 365.0,174.6 380.0,173.3 395.0,154.3 410.1,142.1 425.1,130.2 440.2,142.0 455.2,142.1 470.3,154.2 485.3,166.9 515.4,159.2 530.4,159.3 545.5,174.1 560.5,179.7 575.6,184.0 590.6,174.9 605.7,187.0 620.7,193.2 635.7,194.9 665.8,196.9 680.9,195.0 695.9,187.3 726.0,182.3" class="pawan-forecast"/>
+<circle cx="34.0" cy="172.7" r="3" class="pawan-dot"/>
+<circle cx="49.0" cy="180.6" r="3" class="pawan-dot"/>
+<circle cx="64.1" cy="184.0" r="3" class="pawan-dot"/>
+<circle cx="79.1" cy="163.9" r="3" class="pawan-dot"/>
+<circle cx="109.2" cy="161.3" r="3" class="pawan-dot"/>
+<circle cx="124.3" cy="160.4" r="3" class="pawan-dot"/>
+<circle cx="139.3" cy="169.7" r="3" class="pawan-dot"/>
+<circle cx="154.3" cy="165.6" r="3" class="pawan-dot"/>
+<circle cx="169.4" cy="153.8" r="3" class="pawan-dot"/>
+<circle cx="184.4" cy="160.8" r="3" class="pawan-dot"/>
+<circle cx="199.5" cy="151.8" r="3" class="pawan-dot"/>
+<circle cx="214.5" cy="154.7" r="3" class="pawan-dot"/>
+<circle cx="229.6" cy="172.8" r="3" class="pawan-dot"/>
+<circle cx="244.6" cy="177.1" r="3" class="pawan-dot"/>
+<circle cx="259.7" cy="166.9" r="3" class="pawan-dot"/>
+<circle cx="304.8" cy="158.8" r="3" class="pawan-dot"/>
+<circle cx="334.9" cy="155.4" r="3" class="pawan-dot"/>
+<circle cx="365.0" cy="174.6" r="3" class="pawan-dot"/>
+<circle cx="380.0" cy="173.3" r="3" class="pawan-dot"/>
+<circle cx="395.0" cy="154.3" r="3" class="pawan-dot"/>
+<circle cx="410.1" cy="142.1" r="3" class="pawan-dot"/>
+<circle cx="425.1" cy="130.2" r="3" class="pawan-dot"/>
+<circle cx="440.2" cy="142.0" r="3" class="pawan-dot"/>
+<circle cx="455.2" cy="142.1" r="3" class="pawan-dot"/>
+<circle cx="470.3" cy="154.2" r="3" class="pawan-dot"/>
+<circle cx="485.3" cy="166.9" r="3" class="pawan-dot"/>
+<circle cx="515.4" cy="159.2" r="3" class="pawan-dot"/>
+<circle cx="530.4" cy="159.3" r="3" class="pawan-dot"/>
+<circle cx="545.5" cy="174.1" r="3" class="pawan-dot"/>
+<circle cx="560.5" cy="179.7" r="3" class="pawan-dot"/>
+<circle cx="575.6" cy="184.0" r="3" class="pawan-dot"/>
+<circle cx="590.6" cy="174.9" r="3" class="pawan-dot"/>
+<circle cx="605.7" cy="187.0" r="3" class="pawan-dot"/>
+<circle cx="620.7" cy="193.2" r="3" class="pawan-dot"/>
+<circle cx="635.7" cy="194.9" r="3" class="pawan-dot"/>
+<circle cx="665.8" cy="196.9" r="3" class="pawan-dot"/>
+<circle cx="680.9" cy="195.0" r="3" class="pawan-dot"/>
+<circle cx="695.9" cy="187.3" r="3" class="pawan-dot"/>
+<circle cx="726.0" cy="182.3" r="3" class="pawan-dot"/>
+<text x="34.0" y="252" class="pawan-axis" text-anchor="middle">01 Nov</text>
+<text x="726.0" y="252" class="pawan-axis" text-anchor="middle">17 Dec</text>
 </svg>
 
 The solid line is what the station at Model Town measured. The
@@ -77,7 +77,7 @@ yet.
 
 ## How it has done so far
 
-Since the service started issuing forecasts it has made **81** of them, **68** of which have an observation to be checked against. On those, the mean absolute error is **15.4 &micro;g/m&sup3;** and the AQI band was right **34 times out of 68**.
+Since the service started issuing forecasts it has made **82** of them, **68** of which have an observation to be checked against. On those, the mean absolute error is **15.4 &micro;g/m&sup3;** and the AQI band was right **34 times out of 68**.
 
 
 That is the live record, not the backtest. It is short, and it
@@ -104,4 +104,4 @@ original, untouched. Rewriting yesterday's forecast after
 yesterday happened is the easiest way to build a system that
 looks far better than it is.
 
-<small>Generated from `data/predictions.json` at 2026-12-14T23:23:09+05:30.</small>
+<small>Generated from `data/predictions.json` at 2026-12-16T03:30:29+05:30.</small>
