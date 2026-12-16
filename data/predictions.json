@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T03:30:29+05:30",
+  "generated_at": "2026-12-16T19:10:54+05:30",
   "model": {
     "alpha": 30.0,
     "features": [
@@ -13,8 +13,8 @@
       "wind_v",
       "fire_log"
     ],
-    "fitted_rows": 531,
-    "obs_age": 4
+    "fitted_rows": 543,
+    "obs_age": 2
   },
   "predictions": [
     {
@@ -1673,8 +1673,8 @@
       "issued_at": "2026-12-14T23:23+05:30",
       "pm25": 34.43,
       "band": "Satisfactory",
-      "actual": null,
-      "error": null,
+      "actual": 32.5,
+      "error": 1.93,
       "interval": [
         21.8,
         45.91
@@ -1687,7 +1687,8 @@
         "obs_day": "2026-12-13",
         "persistence_operational": 29.5,
         "forecast_provenance_live": true
-      }
+      },
+      "band_hit": true
     },
     {
       "date": "2026-12-17",
@@ -2738,8 +2739,8 @@
       "issued_at": "2026-12-13T22:00+05:30",
       "pm25": 31.68,
       "band": "Satisfactory",
-      "actual": null,
-      "error": null,
+      "actual": 32.5,
+      "error": -0.82,
       "interval": [
         18.83,
         42.42
@@ -2753,7 +2754,8 @@
         "persistence_operational": 22.0,
         "forecast_provenance_live": true
       },
-      "horizon": 2
+      "horizon": 2,
+      "band_hit": true
     },
     {
       "date": "2026-12-16",
@@ -2875,6 +2877,6 @@
     "target": "2026-12-17",
     "issued": true,
     "reason": null,
-    "obs_age": 4
+    "obs_age": 2
   }
 }
