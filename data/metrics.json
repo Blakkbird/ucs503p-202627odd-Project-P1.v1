@@ -1,8 +1,8 @@
 {
-  "generated_for": "2026-12-15",
+  "generated_for": "2026-12-17",
   "window": {
     "first": "2025-04-03",
-    "last": "2026-12-15"
+    "last": "2026-12-17"
   },
   "features": [
     "cams_log",
@@ -21,87 +21,87 @@
   "min_obs_hours": 16,
   "overall": {
     "model": {
-      "n": 502,
-      "mae": 9.315,
-      "rmse": 14.506,
-      "bias": -0.391,
-      "band_hit_rate": 0.737,
+      "n": 503,
+      "mae": 9.299,
+      "rmse": 14.492,
+      "bias": -0.387,
+      "band_hit_rate": 0.738,
       "r": 0.781
     },
     "persistence": {
-      "n": 474,
-      "mae": 8.291,
-      "rmse": 12.507,
-      "bias": -0.214,
-      "band_hit_rate": 0.772,
+      "n": 475,
+      "mae": 8.296,
+      "rmse": 12.503,
+      "bias": -0.191,
+      "band_hit_rate": 0.773,
       "r": 0.855
     },
     "persistence_operational": {
-      "n": 502,
-      "mae": 10.625,
-      "rmse": 16.283,
-      "bias": -0.25,
-      "band_hit_rate": 0.699,
+      "n": 503,
+      "mae": 10.614,
+      "rmse": 16.269,
+      "bias": -0.26,
+      "band_hit_rate": 0.7,
       "r": 0.745
     },
     "climatology": {
-      "n": 502,
-      "mae": 18.433,
-      "rmse": 23.219,
-      "bias": 2.367,
-      "band_hit_rate": 0.335,
-      "r": 0.102
+      "n": 503,
+      "mae": 18.4,
+      "rmse": 23.196,
+      "bias": 2.359,
+      "band_hit_rate": 0.336,
+      "r": 0.101
     },
     "raw_cams": {
-      "n": 502,
-      "mae": 41.692,
-      "rmse": 49.801,
-      "bias": 38.917,
+      "n": 503,
+      "mae": 41.737,
+      "rmse": 49.834,
+      "bias": 38.967,
       "band_hit_rate": 0.137,
-      "r": 0.436
+      "r": 0.435
     }
   },
   "by_season": {
     "calm": {
       "model": {
-        "n": 404,
-        "mae": 8.028,
-        "rmse": 12.062,
-        "bias": 1.05,
-        "band_hit_rate": 0.767,
+        "n": 405,
+        "mae": 8.012,
+        "rmse": 12.047,
+        "bias": 1.051,
+        "band_hit_rate": 0.768,
         "r": 0.769
       },
       "persistence": {
-        "n": 383,
-        "mae": 7.322,
-        "rmse": 10.847,
-        "bias": 0.037,
+        "n": 384,
+        "mae": 7.331,
+        "rmse": 10.846,
+        "bias": 0.064,
         "band_hit_rate": 0.794,
         "r": 0.832
       },
       "persistence_operational": {
-        "n": 404,
-        "mae": 9.328,
-        "rmse": 13.689,
-        "bias": 0.247,
-        "band_hit_rate": 0.725,
+        "n": 405,
+        "mae": 9.319,
+        "rmse": 13.675,
+        "bias": 0.233,
+        "band_hit_rate": 0.726,
         "r": 0.733
       },
       "climatology": {
-        "n": 404,
-        "mae": 16.239,
-        "rmse": 19.338,
-        "bias": 8.21,
-        "band_hit_rate": 0.337,
-        "r": 0.421
+        "n": 405,
+        "mae": 16.204,
+        "rmse": 19.315,
+        "bias": 8.185,
+        "band_hit_rate": 0.338,
+        "r": 0.42
       },
       "raw_cams": {
-        "n": 404,
-        "mae": 43.922,
-        "rmse": 52.0,
-        "bias": 42.36,
+        "n": 405,
+        "mae": 43.973,
+        "rmse": 52.034,
+        "bias": 42.414,
         "band_hit_rate": 0.111,
-        "r": 0.498
+        "r": 0.499
       }
     },
     "burning": {
@@ -150,44 +150,44 @@
   "by_provenance": {
     "live": {
       "model": {
-        "n": 92,
-        "mae": 10.822,
-        "rmse": 16.943,
-        "bias": -2.922,
-        "band_hit_rate": 0.707,
-        "r": 0.818
+        "n": 93,
+        "mae": 10.722,
+        "rmse": 16.852,
+        "bias": -2.874,
+        "band_hit_rate": 0.71,
+        "r": 0.817
       },
       "persistence": {
-        "n": 84,
-        "mae": 8.834,
-        "rmse": 13.908,
-        "bias": -0.894,
-        "band_hit_rate": 0.774,
-        "r": 0.881
+        "n": 85,
+        "mae": 8.854,
+        "rmse": 13.873,
+        "bias": -0.76,
+        "band_hit_rate": 0.776,
+        "r": 0.88
       },
       "persistence_operational": {
-        "n": 92,
-        "mae": 11.405,
-        "rmse": 17.751,
-        "bias": -1.248,
-        "band_hit_rate": 0.652,
-        "r": 0.794
+        "n": 93,
+        "mae": 11.341,
+        "rmse": 17.664,
+        "bias": -1.292,
+        "band_hit_rate": 0.656,
+        "r": 0.793
       },
       "climatology": {
-        "n": 92,
-        "mae": 22.171,
-        "rmse": 28.045,
-        "bias": -3.821,
-        "band_hit_rate": 0.217,
-        "r": 0.165
+        "n": 93,
+        "mae": 21.953,
+        "rmse": 27.894,
+        "bias": -3.8,
+        "band_hit_rate": 0.226,
+        "r": 0.162
       },
       "raw_cams": {
-        "n": 92,
-        "mae": 39.475,
-        "rmse": 45.131,
-        "bias": 35.429,
-        "band_hit_rate": 0.109,
-        "r": 0.51
+        "n": 93,
+        "mae": 39.743,
+        "rmse": 45.382,
+        "bias": 35.741,
+        "band_hit_rate": 0.108,
+        "r": 0.507
       }
     },
     "backfilled": {
@@ -234,10 +234,10 @@
     }
   },
   "skill": {
-    "operational": 0.1233,
-    "textbook": -0.1235
+    "operational": 0.1239,
+    "textbook": -0.1209
   },
-  "skill_vs_persistence": -0.1235,
+  "skill_vs_persistence": -0.1209,
   "counts": {
     "burning_live": 43,
     "burning_backfilled": 55
@@ -246,29 +246,29 @@
     "1": {
       "horizon": 1,
       "age": 2,
-      "days": 502,
+      "days": 503,
       "model": {
-        "n": 502,
-        "mae": 9.315,
-        "rmse": 14.506,
-        "bias": -0.391,
-        "band_hit_rate": 0.737,
+        "n": 503,
+        "mae": 9.299,
+        "rmse": 14.492,
+        "bias": -0.387,
+        "band_hit_rate": 0.738,
         "r": 0.781
       },
       "persistence": {
-        "n": 502,
-        "mae": 10.625,
-        "rmse": 16.283,
-        "bias": -0.25,
-        "band_hit_rate": 0.699,
+        "n": 503,
+        "mae": 10.614,
+        "rmse": 16.269,
+        "bias": -0.26,
+        "band_hit_rate": 0.7,
         "r": 0.745
       },
-      "skill": 0.1233,
+      "skill": 0.1239,
       "calibration": {
         "calm": {
-          "low": -0.4404,
-          "high": 0.2805,
-          "errors": 404
+          "low": -0.4401,
+          "high": 0.2804,
+          "errors": 405
         },
         "burning": {
           "low": -0.3866,
@@ -278,9 +278,9 @@
       },
       "coverage": {
         "calm": {
-          "held": 309,
-          "days": 374,
-          "rate": 0.826
+          "held": 310,
+          "days": 375,
+          "rate": 0.827
         },
         "burning": {
           "held": 72,
@@ -288,9 +288,9 @@
           "rate": 0.735
         },
         "overall": {
-          "held": 381,
-          "days": 472,
-          "rate": 0.807
+          "held": 382,
+          "days": 473,
+          "rate": 0.808
         }
       }
     },
@@ -348,29 +348,29 @@
     "3": {
       "horizon": 3,
       "age": 4,
-      "days": 489,
+      "days": 490,
       "model": {
-        "n": 489,
-        "mae": 10.12,
-        "rmse": 15.483,
-        "bias": -0.263,
+        "n": 490,
+        "mae": 10.103,
+        "rmse": 15.467,
+        "bias": -0.259,
         "band_hit_rate": 0.71,
         "r": 0.741
       },
       "persistence": {
-        "n": 489,
-        "mae": 12.895,
-        "rmse": 19.065,
-        "bias": 0.275,
-        "band_hit_rate": 0.656,
+        "n": 490,
+        "mae": 12.886,
+        "rmse": 19.05,
+        "bias": 0.257,
+        "band_hit_rate": 0.655,
         "r": 0.659
       },
-      "skill": 0.2152,
+      "skill": 0.216,
       "calibration": {
         "calm": {
-          "low": -0.558,
-          "high": 0.3008,
-          "errors": 396
+          "low": -0.5577,
+          "high": 0.2997,
+          "errors": 397
         },
         "burning": {
           "low": -0.393,
@@ -380,9 +380,9 @@
       },
       "coverage": {
         "calm": {
-          "held": 309,
-          "days": 366,
-          "rate": 0.844
+          "held": 310,
+          "days": 367,
+          "rate": 0.845
         },
         "burning": {
           "held": 67,
@@ -390,9 +390,9 @@
           "rate": 0.72
         },
         "overall": {
-          "held": 376,
-          "days": 459,
-          "rate": 0.819
+          "held": 377,
+          "days": 460,
+          "rate": 0.82
         }
       }
     }
