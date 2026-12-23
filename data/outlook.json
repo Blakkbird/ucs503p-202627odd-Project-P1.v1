@@ -1,20 +1,20 @@
 {
- "issued": "2026-12-22",
- "generated_at": "2026-12-22T14:54:17+05:30",
+ "issued": "2026-12-23",
+ "generated_at": "2026-12-23T14:29:20+05:30",
  "days": {
-  "2026-12-24": {
-   "cams_pm25": 175.3,
-   "temp_mean": 14.59,
-   "rh_mean": 91.38,
-   "wind_speed_mean": 5.46,
-   "wind_dir_mean": 5.92
-  },
   "2026-12-25": {
-   "cams_pm25": 86.69,
-   "temp_mean": 16.2,
-   "rh_mean": 78.08,
-   "wind_speed_mean": 8.08,
-   "wind_dir_mean": 68.25
+   "cams_pm25": 73.7,
+   "temp_mean": 16.47,
+   "rh_mean": 82.96,
+   "wind_speed_mean": 9.88,
+   "wind_dir_mean": 87.35
+  },
+  "2026-12-26": {
+   "cams_pm25": 71.88,
+   "temp_mean": 16.27,
+   "rh_mean": 90.33,
+   "wind_speed_mean": 12.31,
+   "wind_dir_mean": 111.57
   }
  }
 }
