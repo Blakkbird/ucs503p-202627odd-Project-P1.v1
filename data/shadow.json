@@ -615,7 +615,7 @@
     "neural_net": 59.02,
     "ensemble": 58.06
    },
-   "actual": null
+   "actual": 59.2
   },
   {
    "date": "2026-12-24",
@@ -634,6 +634,26 @@
     "gradient_boosting": 59.6,
     "neural_net": 65.92,
     "ensemble": 63.6
+   },
+   "actual": null
+  },
+  {
+   "date": "2026-12-25",
+   "issued": "2026-12-24",
+   "age": 2,
+   "models": {
+    "persistence": 59.2,
+    "climatology": 36.34,
+    "raw_cams": 72.66,
+    "cams_rescale": 48.94,
+    "ridge": 35.11,
+    "ridge_smoke": 35.31,
+    "ridge_recent": 35.97,
+    "analogs": 46.13,
+    "random_forest": 42.7,
+    "gradient_boosting": 53.45,
+    "neural_net": 36.72,
+    "ensemble": 42.33
    },
    "actual": null
   }

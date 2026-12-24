@@ -99,18 +99,18 @@ scored days in brackets.
 
 | Model | Kind | MAE | Skill | Calm | Burning | Live MAE | Verdict |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
-| Ridge + smoke terms | linear | 9.10 | +14.3% | +14.5% | +13.6% | 10.93 (24) | Breaks down with 4-day-old readings |
-| Ridge + recent error | linear | 9.14 | +13.9% | +15.9% | +9.1% | 12.15 (21) | Not clearly better in burning season |
-| **Ridge regression (shipped)** | linear | **9.30** | +12.4% | +14.0% | +8.5% | 11.41 (24) | Shipped |
-| Ensemble | ensemble | 9.32 | +12.2% | +14.1% | +7.7% | 10.68 (24) | Benchmark: needs scikit-learn |
-| Random forest | tree | 9.71 | +8.5% | +12.0% | +0.2% | 10.99 (24) | Benchmark: needs scikit-learn |
-| Analog days | analog | 10.05 | +5.3% | +9.3% | -4.3% | 10.30 (24) | Not clearly better in burning season |
-| Gradient boosting | tree | 10.41 | +1.9% | +4.3% | -3.9% | 12.40 (24) | Benchmark: needs scikit-learn |
-| Neural network | neural | 10.49 | +1.2% | +1.3% | +0.7% | 9.70 (24) | Benchmark: needs scikit-learn |
-| Persistence | baseline | 10.61 | +0.0% | +0.0% | +0.0% | 15.30 (24) | Baseline |
-| CAMS rescaled | linear | 14.28 | -34.5% | -25.9% | -55.2% | 25.29 (24) | Not clearly better in burning season |
-| Climatology | baseline | 18.60 | -75.2% | -76.8% | -71.4% | 20.21 (24) | Baseline |
-| Raw CAMS | baseline | 41.74 | -293.2% | -371.9% | -103.5% | 43.81 (24) | Baseline |
+| Ridge + smoke terms | linear | 9.10 | +14.3% | +14.5% | +13.6% | 10.61 (25) | Breaks down with 4-day-old readings |
+| Ridge + recent error | linear | 9.14 | +13.9% | +15.9% | +9.1% | 11.71 (22) | Not clearly better in burning season |
+| **Ridge regression (shipped)** | linear | **9.30** | +12.4% | +14.0% | +8.5% | 11.04 (25) | Shipped |
+| Ensemble | ensemble | 9.32 | +12.2% | +14.1% | +7.7% | 10.30 (25) | Benchmark: needs scikit-learn |
+| Random forest | tree | 9.71 | +8.5% | +12.0% | +0.2% | 10.70 (25) | Benchmark: needs scikit-learn |
+| Analog days | analog | 10.05 | +5.3% | +9.3% | -4.3% | 9.96 (25) | Not clearly better in burning season |
+| Gradient boosting | tree | 10.41 | +1.9% | +4.3% | -3.9% | 12.12 (25) | Benchmark: needs scikit-learn |
+| Neural network | neural | 10.49 | +1.2% | +1.3% | +0.7% | 9.32 (25) | Benchmark: needs scikit-learn |
+| Persistence | baseline | 10.61 | +0.0% | +0.0% | +0.0% | 14.89 (25) | Baseline |
+| CAMS rescaled | linear | 14.28 | -34.5% | -25.9% | -55.2% | 27.60 (25) | Not clearly better in burning season |
+| Climatology | baseline | 18.60 | -75.2% | -76.8% | -71.4% | 20.33 (25) | Baseline |
+| Raw CAMS | baseline | 41.74 | -293.2% | -371.9% | -103.5% | 47.56 (25) | Baseline |
 
 A challenger replaces the shipped model only when it is at least
 3 points of skill better in
@@ -132,7 +132,7 @@ model fitted at that age.
 | Days ahead | Reading age | Days | Pawan MAE | Persistence MAE | Skill | Range held |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | 1 | 2 days | 504 | 9.30 | 10.62 | +12.4% | 383 of 474 |
-| 2 | 3 days | 492 | 9.72 | 11.61 | +16.2% | 374 of 462 |
+| 2 | 3 days | 493 | 9.71 | 11.59 | +16.2% | 375 of 463 |
 | 3 | 4 days | 491 | 10.11 | 12.87 | +21.5% | 378 of 461 |
 
 ## Likely range
