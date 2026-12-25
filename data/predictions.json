@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T14:41:06+05:30",
+  "generated_at": "2026-12-25T14:52:34+05:30",
   "model": {
     "alpha": 30.0,
     "features": [
@@ -13,8 +13,8 @@
       "wind_v",
       "fire_log"
     ],
-    "fitted_rows": 545,
-    "obs_age": 2
+    "fitted_rows": 535,
+    "obs_age": 3
   },
   "predictions": [
     {
@@ -1891,6 +1891,28 @@
         "persistence_operational": 59.2,
         "forecast_provenance_live": true
       }
+    },
+    {
+      "date": "2026-12-26",
+      "issued": "2026-12-25",
+      "issued_at": "2026-12-25T14:52+05:30",
+      "pm25": 32.43,
+      "band": "Satisfactory",
+      "actual": null,
+      "error": null,
+      "interval": [
+        19.4,
+        42.7
+      ],
+      "range_method": "calibrated",
+      "inputs": {
+        "cams_log": 4.2781,
+        "cams_pm25": 71.1,
+        "obs_age_days": 3.0,
+        "obs_day": "2026-12-23",
+        "persistence_operational": 59.2,
+        "forecast_provenance_live": true
+      }
     }
   ],
   "outlook": [
@@ -3406,6 +3428,29 @@
     },
     {
       "date": "2026-12-27",
+      "issued": "2026-12-25",
+      "issued_at": "2026-12-25T14:52+05:30",
+      "pm25": 25.87,
+      "band": "Good",
+      "actual": null,
+      "error": null,
+      "interval": [
+        15.05,
+        34.55
+      ],
+      "range_method": "calibrated",
+      "inputs": {
+        "cams_log": 3.9947,
+        "cams_pm25": 53.31,
+        "obs_age_days": 4.0,
+        "obs_day": "2026-12-23",
+        "persistence_operational": 59.2,
+        "forecast_provenance_live": true
+      },
+      "horizon": 2
+    },
+    {
+      "date": "2026-12-27",
       "issued": "2026-12-24",
       "issued_at": "2026-12-24T14:41+05:30",
       "pm25": 22.16,
@@ -3426,12 +3471,35 @@
         "forecast_provenance_live": true
       },
       "horizon": 3
+    },
+    {
+      "date": "2026-12-28",
+      "issued": "2026-12-25",
+      "issued_at": "2026-12-25T14:52+05:30",
+      "pm25": 32.14,
+      "band": "Satisfactory",
+      "actual": null,
+      "error": null,
+      "interval": [
+        17.95,
+        44.04
+      ],
+      "range_method": "calibrated",
+      "inputs": {
+        "cams_log": 3.9784,
+        "cams_pm25": 52.43,
+        "obs_age_days": 5.0,
+        "obs_day": "2026-12-23",
+        "persistence_operational": 59.2,
+        "forecast_provenance_live": true
+      },
+      "horizon": 3
     }
   ],
   "status": {
-    "target": "2026-12-25",
+    "target": "2026-12-26",
     "issued": true,
     "reason": null,
-    "obs_age": 2
+    "obs_age": 3
   }
 }
