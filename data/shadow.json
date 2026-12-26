@@ -676,6 +676,26 @@
     "ensemble": 42.76
    },
    "actual": null
+  },
+  {
+   "date": "2026-12-27",
+   "issued": "2026-12-26",
+   "age": 4,
+   "models": {
+    "persistence": 59.2,
+    "climatology": 36.13,
+    "raw_cams": 84.57,
+    "cams_rescale": 61.19,
+    "ridge": 27.22,
+    "ridge_smoke": 27.38,
+    "ridge_recent": 27.46,
+    "analogs": 34.8,
+    "random_forest": 35.16,
+    "gradient_boosting": 43.01,
+    "neural_net": 29.34,
+    "ensemble": 33.49
+   },
+   "actual": null
   }
  ]
 }
