@@ -58,15 +58,15 @@ compared with each other but not read as physics.
 
 | Feature | Weight |
 | --- | ---: |
-| `rh` | -0.189 |
-| `cams_log` | +0.175 |
-| `obs_recent_log` | +0.147 |
-| `fire_log` | +0.130 |
-| `temp` | -0.128 |
-| `wind_speed` | -0.109 |
-| `wind_u` | +0.053 |
-| `burning` | +0.035 |
-| `wind_v` | -0.001 |
+| `rh` | -0.199 |
+| `cams_log` | +0.179 |
+| `temp` | -0.141 |
+| `fire_log` | +0.136 |
+| `obs_recent_log` | +0.111 |
+| `wind_speed` | -0.097 |
+| `wind_u` | +0.049 |
+| `burning` | +0.032 |
+| `wind_v` | -0.004 |
 
 
 ## How old the reading is
@@ -80,16 +80,16 @@ shrinks.
 
 | Reading age | Days | Pawan MAE | Persistence MAE | Skill | Calm | Burning | Weight on the reading |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 2 days | 503 | 9.30 | 10.61 | +12.4% | +14.0% | +8.5% | +0.196 |
-| 3 days | 491 | 9.70 | 11.60 | +16.3% | +16.6% | +15.8% | +0.169 |
-| 4 days | 490 | 10.02 | 12.89 | +22.2% | +23.0% | +20.3% | +0.147 |
-| 5 days | 487 | 10.01 | 13.27 | +24.6% | +25.5% | +22.2% | +0.112 |
-| 6 days | 486 | 10.19 | 13.75 | +25.9% | +26.6% | +24.3% | +0.093 |
-| 7 days | 482 | 10.59 | 14.28 | +25.8% | +27.7% | +21.0% | +0.068 |
+| 2 days | 504 | 9.30 | 10.62 | +12.4% | +14.1% | +8.5% | +0.196 |
+| 3 days | 493 | 9.69 | 11.59 | +16.4% | +16.6% | +15.8% | +0.169 |
+| 4 days | 491 | 10.02 | 12.87 | +22.2% | +22.9% | +20.3% | +0.147 |
+| 5 days | 489 | 10.02 | 13.31 | +24.7% | +25.7% | +22.2% | +0.111 |
+| 6 days | 488 | 10.18 | 13.78 | +26.1% | +26.8% | +24.3% | +0.093 |
+| 7 days | 485 | 10.58 | 14.33 | +26.2% | +28.1% | +21.0% | +0.067 |
 
 ## Model comparison
 
-Every candidate is scored on the same 503 days with
+Every candidate is scored on the same 504 days with
 the same information: the reading the shipped forecast had, and
 training rows only from days already published. Models that could
 ship are refitted daily, as the daily job would run them; the
@@ -99,18 +99,18 @@ scored days in brackets.
 
 | Model | Kind | MAE | Skill | Calm | Burning | Live MAE | Verdict |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
-| Ridge + smoke terms | linear | 9.10 | +14.3% | +14.5% | +13.6% | 10.61 (25) | Breaks down with 4-day-old readings |
+| Ridge + smoke terms | linear | 9.10 | +14.3% | +14.6% | +13.6% | 10.61 (25) | Breaks down with 4-day-old readings |
 | Ridge + recent error | linear | 9.14 | +13.9% | +15.9% | +9.1% | 11.71 (22) | Not clearly better in burning season |
-| **Ridge regression (shipped)** | linear | **9.30** | +12.4% | +14.0% | +8.5% | 11.04 (25) | Shipped |
-| Ensemble | ensemble | 9.32 | +12.2% | +14.1% | +7.7% | 10.30 (25) | Benchmark: needs scikit-learn |
-| Random forest | tree | 9.71 | +8.5% | +12.0% | +0.2% | 10.70 (25) | Benchmark: needs scikit-learn |
-| Analog days | analog | 10.05 | +5.3% | +9.3% | -4.3% | 9.96 (25) | Not clearly better in burning season |
-| Gradient boosting | tree | 10.41 | +1.9% | +4.3% | -3.9% | 12.12 (25) | Benchmark: needs scikit-learn |
-| Neural network | neural | 10.49 | +1.2% | +1.3% | +0.7% | 9.32 (25) | Benchmark: needs scikit-learn |
-| Persistence | baseline | 10.61 | +0.0% | +0.0% | +0.0% | 14.89 (25) | Baseline |
-| CAMS rescaled | linear | 14.28 | -34.5% | -25.9% | -55.2% | 27.60 (25) | Not clearly better in burning season |
-| Climatology | baseline | 18.60 | -75.2% | -76.8% | -71.4% | 20.33 (25) | Baseline |
-| Raw CAMS | baseline | 41.74 | -293.2% | -371.9% | -103.5% | 47.56 (25) | Baseline |
+| **Ridge regression (shipped)** | linear | **9.30** | +12.4% | +14.1% | +8.5% | 11.04 (25) | Shipped |
+| Ensemble | ensemble | 9.31 | +12.3% | +14.2% | +7.7% | 10.30 (25) | Benchmark: needs scikit-learn |
+| Random forest | tree | 9.71 | +8.6% | +12.0% | +0.2% | 10.70 (25) | Benchmark: needs scikit-learn |
+| Analog days | analog | 10.04 | +5.4% | +9.4% | -4.3% | 9.96 (25) | Not clearly better in burning season |
+| Gradient boosting | tree | 10.41 | +1.9% | +4.4% | -3.9% | 12.12 (25) | Benchmark: needs scikit-learn |
+| Neural network | neural | 10.47 | +1.4% | +1.7% | +0.6% | 9.32 (25) | Benchmark: needs scikit-learn |
+| Persistence | baseline | 10.62 | +0.0% | +0.0% | +0.0% | 14.89 (25) | Baseline |
+| CAMS rescaled | linear | 14.32 | -34.9% | -26.5% | -55.2% | 27.60 (25) | Not clearly better in burning season |
+| Climatology | baseline | 18.62 | -75.4% | -77.1% | -71.4% | 20.33 (25) | Baseline |
+| Raw CAMS | baseline | 41.81 | -293.8% | -372.5% | -103.5% | 47.56 (25) | Baseline |
 
 A challenger replaces the shipped model only when it is at least
 3 points of skill better in
@@ -131,13 +131,13 @@ model fitted at that age.
 
 | Days ahead | Reading age | Days | Pawan MAE | Persistence MAE | Skill | Range held |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1 | 4 days | 491 | 10.02 | 12.87 | +22.2% | 379 of 461 |
-| 2 | 5 days | 489 | 9.77 | 13.31 | +26.7% | 377 of 459 |
-| 3 | 6 days | 488 | 10.07 | 13.78 | +26.9% | 378 of 458 |
+| 1 | 5 days | 489 | 10.02 | 13.31 | +24.7% | 377 of 459 |
+| 2 | 6 days | 488 | 10.01 | 13.78 | +27.3% | 380 of 458 |
+| 3 | 7 days | 485 | 10.40 | 14.33 | +27.4% | 374 of 455 |
 
 ## Likely range
 
-The likely range is the middle 80% of the backtest's own errors, taken out of sample and per season, so four days in five should land inside it. Sized only from the days before it, the range held the measured value on **379 of 461** backtest days (82%), and on 65 of 93 in burning season (70%), where the first days of a season have the fewest errors to size from.
+The likely range is the middle 80% of the backtest's own errors, taken out of sample and per season, so four days in five should land inside it. Sized only from the days before it, the range held the measured value on **377 of 459** backtest days (82%), and on 65 of 94 in burning season (69%), where the first days of a season have the fewest errors to size from.
 
 ## Limitations
 
