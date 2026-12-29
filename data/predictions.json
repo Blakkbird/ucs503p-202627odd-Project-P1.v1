@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T15:40:52+05:30",
+  "generated_at": "2026-12-29T15:23:58+05:30",
   "model": {
     "alpha": 30.0,
     "features": [
@@ -1943,8 +1943,8 @@
       "issued_at": "2026-12-27T14:46+05:30",
       "pm25": 34.34,
       "band": "Satisfactory",
-      "actual": null,
-      "error": null,
+      "actual": 21.4,
+      "error": 12.94,
       "interval": [
         19.16,
         45.65
@@ -1957,7 +1957,8 @@
         "obs_day": "2026-12-23",
         "persistence_operational": 59.2,
         "forecast_provenance_live": true
-      }
+      },
+      "band_hit": false
     },
     {
       "date": "2026-12-29",
@@ -1978,6 +1979,28 @@
         "obs_age_days": 2.0,
         "obs_day": "2026-12-27",
         "persistence_operational": 48.0,
+        "forecast_provenance_live": true
+      }
+    },
+    {
+      "date": "2026-12-30",
+      "issued": "2026-12-29",
+      "issued_at": "2026-12-29T15:23+05:30",
+      "pm25": 32.14,
+      "band": "Satisfactory",
+      "actual": null,
+      "error": null,
+      "interval": [
+        20.35,
+        42.86
+      ],
+      "range_method": "calibrated",
+      "inputs": {
+        "cams_log": 4.3878,
+        "cams_pm25": 79.46,
+        "obs_age_days": 2.0,
+        "obs_day": "2026-12-28",
+        "persistence_operational": 21.4,
         "forecast_provenance_live": true
       }
     }
@@ -3547,8 +3570,8 @@
       "issued_at": "2026-12-26T14:25+05:30",
       "pm25": 35.52,
       "band": "Satisfactory",
-      "actual": null,
-      "error": null,
+      "actual": 21.4,
+      "error": 14.12,
       "interval": [
         20.4,
         46.9
@@ -3562,7 +3585,8 @@
         "persistence_operational": 59.2,
         "forecast_provenance_live": true
       },
-      "horizon": 2
+      "horizon": 2,
+      "band_hit": false
     },
     {
       "date": "2026-12-28",
@@ -3570,8 +3594,8 @@
       "issued_at": "2026-12-25T14:52+05:30",
       "pm25": 32.14,
       "band": "Satisfactory",
-      "actual": null,
-      "error": null,
+      "actual": 21.4,
+      "error": 10.74,
       "interval": [
         17.95,
         44.04
@@ -3585,7 +3609,8 @@
         "persistence_operational": 59.2,
         "forecast_provenance_live": true
       },
-      "horizon": 3
+      "horizon": 3,
+      "band_hit": false
     },
     {
       "date": "2026-12-29",
@@ -3681,6 +3706,29 @@
     },
     {
       "date": "2026-12-31",
+      "issued": "2026-12-29",
+      "issued_at": "2026-12-29T15:23+05:30",
+      "pm25": 36.93,
+      "band": "Satisfactory",
+      "actual": null,
+      "error": null,
+      "interval": [
+        22.02,
+        49.19
+      ],
+      "range_method": "calibrated",
+      "inputs": {
+        "cams_log": 4.5267,
+        "cams_pm25": 91.45,
+        "obs_age_days": 3.0,
+        "obs_day": "2026-12-28",
+        "persistence_operational": 21.4,
+        "forecast_provenance_live": true
+      },
+      "horizon": 2
+    },
+    {
+      "date": "2026-12-31",
       "issued": "2026-12-28",
       "issued_at": "2026-12-28T15:40+05:30",
       "pm25": 49.55,
@@ -3701,10 +3749,33 @@
         "forecast_provenance_live": true
       },
       "horizon": 3
+    },
+    {
+      "date": "2027-01-01",
+      "issued": "2026-12-29",
+      "issued_at": "2026-12-29T15:23+05:30",
+      "pm25": 36.92,
+      "band": "Satisfactory",
+      "actual": null,
+      "error": null,
+      "interval": [
+        20.72,
+        50.49
+      ],
+      "range_method": "calibrated",
+      "inputs": {
+        "cams_log": 4.6359,
+        "cams_pm25": 102.12,
+        "obs_age_days": 4.0,
+        "obs_day": "2026-12-28",
+        "persistence_operational": 21.4,
+        "forecast_provenance_live": true
+      },
+      "horizon": 3
     }
   ],
   "status": {
-    "target": "2026-12-29",
+    "target": "2026-12-30",
     "issued": true,
     "reason": null,
     "obs_age": 2
