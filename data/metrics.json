@@ -245,66 +245,15 @@
   "horizons": {
     "1": {
       "horizon": 1,
-      "age": 3,
-      "days": 494,
-      "model": {
-        "n": 494,
-        "mae": 9.677,
-        "rmse": 14.952,
-        "bias": -0.453,
-        "band_hit_rate": 0.723,
-        "r": 0.76
-      },
-      "persistence": {
-        "n": 494,
-        "mae": 11.588,
-        "rmse": 17.98,
-        "bias": -0.006,
-        "band_hit_rate": 0.696,
-        "r": 0.692
-      },
-      "skill": 0.1649,
-      "calibration": {
-        "calm": {
-          "low": -0.4935,
-          "high": 0.2678,
-          "errors": 399
-        },
-        "burning": {
-          "low": -0.4115,
-          "high": 0.5579,
-          "errors": 95
-        }
-      },
-      "coverage": {
-        "calm": {
-          "held": 312,
-          "days": 369,
-          "rate": 0.846
-        },
-        "burning": {
-          "held": 70,
-          "days": 95,
-          "rate": 0.737
-        },
-        "overall": {
-          "held": 382,
-          "days": 464,
-          "rate": 0.823
-        }
-      }
-    },
-    "2": {
-      "horizon": 2,
       "age": 4,
       "days": 492,
       "model": {
         "n": 492,
-        "mae": 9.971,
-        "rmse": 15.319,
-        "bias": -0.383,
-        "band_hit_rate": 0.713,
-        "r": 0.746
+        "mae": 10.041,
+        "rmse": 15.222,
+        "bias": -0.439,
+        "band_hit_rate": 0.707,
+        "r": 0.751
       },
       "persistence": {
         "n": 492,
@@ -314,29 +263,29 @@
         "band_hit_rate": 0.657,
         "r": 0.659
       },
-      "skill": 0.2251,
+      "skill": 0.2197,
       "calibration": {
         "calm": {
-          "low": -0.5152,
-          "high": 0.2859,
+          "low": -0.5016,
+          "high": 0.2895,
           "errors": 399
         },
         "burning": {
-          "low": -0.4087,
-          "high": 0.5351,
+          "low": -0.383,
+          "high": 0.5722,
           "errors": 93
         }
       },
       "coverage": {
         "calm": {
-          "held": 311,
+          "held": 314,
           "days": 369,
-          "rate": 0.843
+          "rate": 0.851
         },
         "burning": {
-          "held": 68,
+          "held": 65,
           "days": 93,
-          "rate": 0.731
+          "rate": 0.699
         },
         "overall": {
           "held": 379,
@@ -345,17 +294,17 @@
         }
       }
     },
-    "3": {
-      "horizon": 3,
+    "2": {
+      "horizon": 2,
       "age": 5,
       "days": 491,
       "model": {
         "n": 491,
-        "mae": 9.944,
-        "rmse": 15.199,
-        "bias": 0.026,
-        "band_hit_rate": 0.713,
-        "r": 0.736
+        "mae": 9.79,
+        "rmse": 15.059,
+        "bias": 0.044,
+        "band_hit_rate": 0.707,
+        "r": 0.741
       },
       "persistence": {
         "n": 491,
@@ -365,16 +314,16 @@
         "band_hit_rate": 0.613,
         "r": 0.638
       },
-      "skill": 0.2565,
+      "skill": 0.268,
       "calibration": {
         "calm": {
-          "low": -0.5571,
-          "high": 0.3096,
+          "low": -0.5339,
+          "high": 0.2754,
           "errors": 397
         },
         "burning": {
-          "low": -0.3885,
-          "high": 0.552,
+          "low": -0.4149,
+          "high": 0.5442,
           "errors": 94
         }
       },
@@ -385,14 +334,65 @@
           "rate": 0.853
         },
         "burning": {
-          "held": 64,
+          "held": 65,
           "days": 94,
-          "rate": 0.681
+          "rate": 0.691
         },
         "overall": {
-          "held": 377,
+          "held": 378,
           "days": 461,
-          "rate": 0.818
+          "rate": 0.82
+        }
+      }
+    },
+    "3": {
+      "horizon": 3,
+      "age": 6,
+      "days": 490,
+      "model": {
+        "n": 490,
+        "mae": 10.081,
+        "rmse": 15.213,
+        "bias": -0.226,
+        "band_hit_rate": 0.692,
+        "r": 0.73
+      },
+      "persistence": {
+        "n": 490,
+        "mae": 13.873,
+        "rmse": 20.009,
+        "bias": 0.642,
+        "band_hit_rate": 0.594,
+        "r": 0.612
+      },
+      "skill": 0.2733,
+      "calibration": {
+        "calm": {
+          "low": -0.5262,
+          "high": 0.3088,
+          "errors": 396
+        },
+        "burning": {
+          "low": -0.409,
+          "high": 0.555,
+          "errors": 94
+        }
+      },
+      "coverage": {
+        "calm": {
+          "held": 312,
+          "days": 366,
+          "rate": 0.852
+        },
+        "burning": {
+          "held": 68,
+          "days": 94,
+          "rate": 0.723
+        },
+        "overall": {
+          "held": 380,
+          "days": 460,
+          "rate": 0.826
         }
       }
     }
